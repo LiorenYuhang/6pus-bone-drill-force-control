@@ -1,0 +1,9 @@
+regime,mode,n,sust_rmse_um,mean_alpha_B,p95_alpha_B
+fixed_base,gyro_only,2576,54.5883,0.1726,1.0
+fixed_base,platform_acc,2576,54.3114,0.1726,1.0
+fixed_base,dual_acc,2576,54.4533,0.1726,1.0
+fixed_base,v3_1_adaptive,2576,54.4343,0.1726,1.0
+moving_base,gyro_only,2576,54.6517,0.9821,1.0
+moving_base,platform_acc,2576,54.6335,0.9821,1.0
+moving_base,dual_acc,2576,54.5201,0.9821,1.0
+moving_base,v3_1_adaptive,2576,54.5104,0.9821,1.0

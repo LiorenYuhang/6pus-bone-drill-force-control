@@ -1,0 +1,31 @@
+# Adjustable design example ONLY; not measured installation geometry or final print size.
+calibration_id: unavailable
+boards:
+  base:
+    geometry_measured: false
+    width_m: 0.12
+    height_m: 0.12
+    tag_size_m: 0.04
+    tags:
+      - {id: 0, center_m: [0.03, 0.03], yaw_rad: 0}
+      - {id: 1, center_m: [0.09, 0.03], yaw_rad: 0}
+      - {id: 2, center_m: [0.03, 0.09], yaw_rad: 0}
+      - {id: 3, center_m: [0.09, 0.09], yaw_rad: 0}
+  platform:
+    geometry_measured: false
+    width_m: 0.12
+    height_m: 0.12
+    tag_size_m: 0.04
+    tags:
+      - {id: 4, center_m: [0.03, 0.03], yaw_rad: 0}
+      - {id: 5, center_m: [0.09, 0.03], yaw_rad: 0}
+      - {id: 6, center_m: [0.03, 0.09], yaw_rad: 0}
+      - {id: 7, center_m: [0.09, 0.09], yaw_rad: 0}
+mechanical_extrinsics:
+  T_base_marker_B: null
+  T_platform_marker_P: null
+quality:
+  min_tags: 2
+  ransac_px: 3.0
+  max_rms_px: 2.0
+  min_ambiguity_ratio: 1.05

@@ -1,175 +1,173 @@
-# 6PUS Bone Drill Native Force Control
+# 双 IMU + 6PUS 六自由度状态估计研究工程
 
-> [English](README.md) | [简体中文](README_CN.md)
-> **A ROS 2 framework for motion control and dual-IMU active attitude stabilization of a 6PUS parallel robot through native actuator force control.**
-
----
-
-## 1. Project Overview
-
-**6PUS Bone Drill Native Force Control** investigates motion control and active stabilization of a 6-PUS (Prismatic–Universal–Spherical) parallel manipulator / Stewart platform for orthopaedic robotics research. Six electric cylinders coordinate the platform's position and orientation. Two IMUs measure base and platform attitude so that the controller can compensate for base motion and keep the platform close to its captured world-frame reference attitude.
-
-The project uses the actuators' **native Mode 3 force-control mode**. The host computer converts actuator position-tracking errors into axial force commands, and each actuator's internal force controller executes its command. This provides a force-driven execution layer beneath the existing attitude-control and inverse-kinematics framework.
-
-The research question is how this cascaded architecture responds to coupled platform motion, changing loads and moving-base disturbances, and where its tracking and stabilization limits lie. The implementation builds on the independent Position and Torque projects while retaining a distinct actuator interface and control meaning.
+> **Dual-IMU & 6PUS Parallel Manipulator 6-DoF State Estimation Research Framework**  
+> 专用于骨科手术机器人 6PUS 并联机构在基座强扰动下的双 IMU + 闭链运动学融合六自由度状态估计。
 
 ---
 
-## 2. Control Method
+## 1. 项目概述与理论背景
 
-### 2.1 Native Force Control
+本仓库为《双 IMU 与 6PUS 闭链运动学融合的六自由度状态估计研究报告》（见 `docs/paper1/`）的**专用真机部署与算法研究仓库**。
 
-Each electric cylinder contains a force sensor and an internal controller. In Mode 3, the host supplies an axial force target; the actuator uses its internal force feedback to regulate its drive output. The host therefore closes the mechanism-level position and attitude loops, while the actuator closes the local force loop.
-
-This differs from sending position targets directly to a position Servo. It also differs from commanding motor-shaft torque: actuator axial force is a linear force, whereas shaft torque is a rotational quantity measured in N·m.
-
-| Control approach | Host output to the actuator | Role of force feedback |
-| --- | --- | --- |
-| **Position control** | Actuator position reference | The actuator tracks position; the host coordinates platform motion through IK. |
-| **Torque project's current Route A** | Position reference with force-based position correction | Measured force changes modify a position command; this is not a native motor-shaft torque interface. |
-| **This project's native Force control** | Actuator axial force reference | The actuator's internal force loop executes the target, while host position feedback determines the required force increment. |
-
-The manufacturer's force-command and feedback unit is **g**. The host performs control calculations in SI units and converts the final target to signed integer g at the device interface. This nominal conversion does not establish absolute force calibration. Product specifications and interface details are documented in the [native force hardware guide](docs/hardware/native_force.md).
-
-### 2.2 Position PI-D to Axial Force
-
-Inverse kinematics provides six actuator position references. For each actuator, the host compares the reference with the measured encoder position and computes an incremental force using a **position PI-D controller**:
-
-```text
-Position error:     e[i]       = q_ref[i] - q_measured[i]
-Force increment:    delta_F[i] = Kp[i] * e_P[i] + I[i] - Kd[i] * v_filtered[i]
-Final force target: F_ref[i]   = limit(F_hold[i] + delta_F[i])
-```
-
-Here `e_P` uses a short prediction of the measured position to account for feedback age. The integral term accumulates the measured encoder error outside its deadband. The D term uses a continuous, filtered estimate of actual actuator velocity, providing damping without differentiating reference steps. Integral state is conditionally rolled back when it would drive the final force target further into saturation.
-
-`F_hold` is captured from the actual actuator force feedback during entry into force control. Adding the PI-D increment to this measured holding bias preserves the existing support load instead of starting every actuator from zero force. **The PI-D output is an actuator axial force increment, not a task-space Wrench or motor-shaft torque.**
-
-This division allows the existing kinematic motion controller to operate through a native force interface without requiring a complete inverse-dynamics model. The six position loops act through a mechanically coupled platform, so their combined response must be evaluated at both actuator and platform levels. During normal three-process stabilization, the latest IK reference is used directly, without additional host reference-speed or force-slew shaping. Final force saturation and the existing physical and communication protections remain active. See the [control method](docs/control/dual_imu_position_force.md) and [force-output policy](docs/control/native_capacity.md) for details.
-
-### 2.3 Dual-IMU Active Attitude Stabilization
-
-The **Base IMU** measures changes in base orientation. The **Platform IMU** measures platform orientation relative to its captured reference. After time alignment and the existing mounting-frame transforms, the controller combines inverse base-rotation feedforward with platform attitude feedback on SO(3).
-
-The active attitude controller reuses the Position project's first-order **linear active disturbance rejection control (LADRC)** for residual compensation. Feedforward supplies the geometric response to base rotation; platform feedback and LADRC correct the remaining attitude error. The resulting orientation is combined with the captured translation reference and passed through IK. Roll, Pitch and Yaw are controlled together, while the translation reference remains fixed.
-
-```mermaid
-flowchart TD
-    Base[Base IMU] --> Attitude[Time alignment and SO3 attitude control]
-    Platform[Platform IMU] --> Attitude
-    Attitude --> IK[Inverse kinematics]
-    IK --> Reference[Six actuator position references]
-    Reference --> PID[Six position PI-D controllers]
-    Position[Encoder position feedback] --> PID
-    PID --> Force[Axial force increments + measured holding bias]
-    Force --> Drive[Native Mode 3 internal force loops]
-    Drive --> Robot[6PUS platform motion]
-    Robot --> Position
-    Robot --> Platform
-```
-
-The runtime starts from measured actuator positions and their reconstructed platform pose; it does not assume that all actuators are exactly at Home. Dual-IMU alignment uses host receipt times, not hardware-synchronized sensor clocks. Encoder-based forward kinematics (FK) reconstructs the platform pose for analysis, while the Platform IMU supplies the attitude feedback used by the stabilization controller.
+### 1.1 核心研究目标
+骨科磨削/打孔机器人在手持或台车移动作业中面临基座多自由度扰动。本项目融合基座 IMU（Base IMU）、动平台 IMU（Platform IMU）与 6PUS 并联机构六轴驱动副直线编码器反馈：
+1. **相对几何状态估计**：利用 6PUS 闭链运动学约束（FK/IK），在机构可解构型内解算动平台相对基座的高精度位姿 $T_{BP}$ 与相对速度；
+2. **惯性/运动学多速率融合**：利用双端高频 IMU（200 Hz 比力与角速度）结合中频编码器（10~50 Hz），克服单一 FK 的时延与离群抖动，抑制纯惯导积分的零偏发散；
+3. **世界状态与共模平移边界**：识别两端共同平移下的共模遗漏问题，明确内部闭链约束对世界绝对平移的可观测性极限，为外加位姿真值（光学动捕）提供统一融合接口。
 
 ---
 
-## 3. System Architecture
+## 2. 硬件系统架构与数据链路
 
-| Component | Function |
-| --- | --- |
-| **6PUS mechanism and six electric cylinders** | Produce coordinated platform translation and rotation; each cylinder operates its internal force loop during active control. |
-| **Base and Platform IMUs** | Measure base disturbance and platform attitude response. |
-| **ROS 2 host controller** | Processes attitude, computes IK and runs six-axis position PI-D at a nominal 50 Hz. |
-| **RS485/UART communication** | Sends force targets and obtains position, force, current, operating-mode and fault feedback. |
+### 2.1 机构几何与驱动副定义
+- **机构类型**：6PUS（Prismatic–Universal–Spherical）六自由度并联机构。
+- **名义几何参数**（详见 `bone_ws/src/pus6_kinematics/config/6pus_geometry.yaml`）：
+  - 基座铰点分布半径：$R_B = 0.040\text{ m}$；
+  - 动平台铰点分布半径：$R_P = 0.0275\text{ m}$；
+  - 斜连杆长度：$L = 0.084\text{ m}$；
+  - 名义高度：$Z_{\text{nominal}} \approx 0.1326\text{ m}$；
+  - 几何角度：$\lambda = 30^\circ, \mu = 60^\circ$。
+- **重要坐标偏置约定**：
+  - 电机线性比例：$25\ \mu\text{m/step}$（$40000\text{ steps/m}$）；
+  - 步数原点伸出量：$s_i = \text{raw\_steps}_i \times 2.5 \times 10^{-5}\text{ m}$；
+  - 运动学滑块坐标：$q_i = 0.050 + (\text{raw\_steps}_i - 1000) \times 2.5 \times 10^{-5}\text{ m} = s_i + 0.025\text{ m}$；
+  - **1000 steps 对应物理行程标称 $s=0.025\text{ m}$，运动学坐标 $q=0.050\text{ m}$（存在严格 25 mm 坐标偏置，在采集器与估计器中必须解耦分开）**。
 
-The runtime separates **attitude and reference generation**, **exclusive motor communication and local PI-D execution**, and **feedback publication and asynchronous recording** into three processes. This keeps ROS callbacks, FK computation and file writing out of the time-sensitive motor loop. The [architecture guide](docs/architecture/three_process.md) describes the implementation.
-
-The current three-process path limits the final force target, including its holding bias, to the actuator's **±50 N product rating**, encoded within **±5098 g**. This is a **host-enforced command boundary**, not a verified firmware automatic 50 N protection mechanism. Mechanical stroke, current, communication, feedback, IMU freshness, operating mode and drive-fault checks remain in place. These boundaries do not imply that every combined pose is reachable or that the actuator can follow an arbitrary disturbance rate.
-
----
-
-## 4. Current Development Status
-
-| Capability | Current evidence and scope |
-| --- | --- |
-| **Native-force platform motion** | Recorded hardware experiments include a 10 mm Z round trip, positive/negative single-axis motions and a smooth six-degree-of-freedom combined trajectory. |
-| **Dual-IMU active stabilization** | Implemented and operated on real hardware with three-axis base disturbances; dynamic tracking and attitude-error performance remain under investigation. |
-| **Continuous operation** | A dedicated long-running entry separates control, motor communication and recording; continuous execution is supported, but long-duration stabilization performance is not yet established. |
-| **Normal shutdown and Home return** | Automatic return is implemented after confirmed force-control shutdown. One recorded hardware return reached the configured Home tolerance; this does not establish every interruption or fault case. |
-
-Recorded motion completion, software tests and offline replay answer different questions. A successful software run does not demonstrate loaded actuator dynamics, and a normal stop does not establish stabilization accuracy. FK and IMU tracking do not establish external absolute positioning accuracy. Full mechanism dynamics have not been modeled or identified, and no general stability or superiority claim is made for the native-force approach.
-
-See the [experiment and evidence index](docs/experiments/README.md) for measured results, incomplete runs and known limitations.
+### 2.2 传感器与接口配置
+| 传感器 / 执行器 | 硬件型号 / 节点 | 串口分配 (by-id) | 物理波特率 | ROS 2 话题 | 标称发布率 |
+|---|---|---|---|---|---|
+| **Base IMU** | Wheeltec H30 (`h30_imu_node`) | `/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B32028000-if00` (`ttyACM0`) | 460800 | `/pus6/imu_base/data` | 200 Hz |
+| **Platform IMU** | Wheeltec H30 (`h30_imu_node`) | `/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B0B029000-if00` (`ttyACM1`) | 460800 | `/pus6/imu_platform/data` | 200 Hz |
+| **6PUS 电动缸总线** | 因时驱动 (`read_only_feedback`) | `/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0` (`ttyUSB0`) | 921600 | `/pus6/joint_feedback/timed` | 10 Hz (只读) |
 
 ---
 
-## 5. Build and Run on the NUC
+## 3. 独立只读采集器与安全保证
 
-### 5.1 Environment and Build
+为严格隔离控制风险与保障研究数据的纯粹性，专门新增了 `pus6_state_estimation` 软件包：
 
-The commands below target the existing NUC checkout on **Ubuntu 24.04 with ROS 2 Jazzy**. The runtime uses Python 3, the existing H30 IMU driver and the workspace's motor/kinematics packages, with NumPy, SciPy, PyYAML, Matplotlib and pyserial.
+### 3.1 零写入硬件安全红线（Strict 0-Write Policy）
+- **严格禁止**：启动 Mode 3 力控、下发任何位置/速度/力指令、执行电机寄存器写入（`0x32`）、执行 HOME、Pause、Tare、切换模式或电机自动配置。
+- **只读查询机制**：采用 `legacy_single_process + read_only + full_state` 架构，关闭 J7 Servo。仅向电动缸发送 `0x30`（状态查询）和 `0x31` 命令。
+- **写入审计**：节点与底层总线驱动具备实机写计数器，退出时验证 `motor_register_write_count == 0`。
+
+### 3.2 异步无损记录与数据完整性
+- **独立多线程有界存储**（`AsyncJsonlWriter`）：记录程序运行在控制进程之外，采用非阻塞队列与后台独立写线程，磁盘 IO 不影响总线与 ROS 调度。
+- **无假借原始数据**：
+  - 完整记录 IMU 的 `orientation`, `angular_velocity`, `linear_acceleration` 及各自协方差矩阵；
+  - 遇到部分帧（如仅陀螺或仅加计），原样保留当前测量，**严禁用上一帧填补当前缺失数据**；
+  - 显式记录 `raw_steps` 与机构参数导出的 `q_geometry_m`；
+  - 显式记录逐轴接收完成时间 `per_axis_rx_done_monotonic_ns`（主机 drain 代理，非电机硬件瞬时采样）。
+
+---
+
+## 4. 快速上手与运行指南
+
+### 4.1 环境准备与编译构建
+系统环境：Ubuntu 24.04 LTS / ROS 2 Jazzy / Python 3.12。
 
 ```bash
-cd /home/lyapunov/6pus_bone_drill_force_control/bone_ws
+cd /home/lyapunov/6pus_bone_drill_force_control_state_estimation
 source /opt/ros/jazzy/setup.bash
-colcon build --symlink-install --packages-up-to pus6_force_control
+
+# 编译状态估计软件包与依赖
+cd bone_ws
+colcon build --packages-select pus6_state_estimation pus6_kinematics h30_imu pus6_msgs
 source install/setup.bash
+
+# 运行自动化单元测试
+pytest -v src/pus6_state_estimation
 ```
 
-Dependency and workspace details are in the [build guide](docs/development/build.md).
-
-### 5.2 Software Check
-
-Check environment loading and the startup interface without starting ROS nodes, IMUs or motor communication:
+### 4.2 软件仿真 / Mock 采集验证
+无需连接硬件，可一键验证完整订阅、偏置解算、部分帧保留与落盘机制：
 
 ```bash
-bash /home/lyapunov/6pus_bone_drill_force_control/bone_ws/scripts/run_force_dual_imu_native_pid.sh --software-check
+# 终端 1：启动确定性仿真数据源（包含完整帧、陀螺独立帧、加计独立帧）
+ros2 run pus6_state_estimation mock_sources --duration 20.0
+
+# 终端 2：启动采集器记录 10 秒
+ros2 run pus6_state_estimation collect --ros-args \
+  -p experiment:=mock \
+  -p duration_s:=10.0 \
+  -p data_source:=mock \
+  -p minimum_overlap_s:=8.0
 ```
 
-This checks the launcher, not physical control performance. Without hardware options, the same entry uses synthetic IMU input and Mock actuators.
-
-### 5.3 Real-Hardware Operation and Shutdown
-
-Start continuous Roll/Pitch/Yaw stabilization:
+### 4.3 E0 真机 60 秒静态采集（严格零写入）
+在操作者确认机构已安全静止支撑后运行：
 
 ```bash
-bash /home/lyapunov/6pus_bone_drill_force_control/bone_ws/scripts/run_force_dual_imu_native_pid.sh --hardware --hardware-qualified --start-imus
+source /opt/ros/jazzy/setup.bash
+source bone_ws/install/setup.bash
+
+# 运行一键式编排采集脚本（必须显式传入 --static-confirmed）
+ros2 run pus6_state_estimation e0_runner --duration 60.0 --static-confirmed
 ```
 
-The script loads the ROS 2 environment, starts or reuses the required IMU inputs and runs the three-process controller. Keep the base steady during initial reference capture, and do not run another controller on the same motor bus. The program continues until an operator stop or a fault.
-
-On a **normal Ctrl+C**, the program first stops force control and confirms six-axis Mode 0 recovery. It then uses the existing position Servo to execute a smooth return to the configured **Home reference, 1000 steps per actuator**, checks final feedback, pauses the actuators and closes communication. Home is an operating reference, not mechanical limit-seeking homing. The return is a separate position-control phase; it does not change the active stabilization method from Mode 3.
-
-**Fault exits skip automatic Home.** The Home runner ends with a pause; the Mode 0 confirmation belongs to the preceding force-control shutdown. Detailed operating instructions and return-state limitations are in the [long-running guide](docs/operations/long_running.md) and [Home guide](docs/operations/home.md).
-
-### 5.4 Logs and Results
-
-Each hardware session creates a separate directory under `results/mode3_dual_imu/run_*`, printed at startup. Console logs are stored under `results/mode3_dual_imu/console/`; Mock sessions use `dry_run_*` directories. Records include dual-IMU attitude, target and FK pose, actuator references and feedback, PI-D contributions, target and measured force, current, timing and shutdown state. Home return has its own result summary.
+运行特性：
+1. 自动执行 `fuser -s` 检查 3 处串口占用，若有其他控制进程或占用则安全终止；
+2. 自动拉起 Base IMU、Platform IMU 与 Read-Only 电机驱动；
+3. 采集 60 秒并在结束后通过进程组 SIGINT 安全平稳关闭所有子节点；
+4. 退出前自动核验 `motor_register_write_count == 0`，不执行任何电机恢复动作。
 
 ---
 
-## 6. Repository Layout
+## 5. 数据存储结构与字段说明
+
+每次采集生成唯一独立会话目录：`results/dual_imu_6pus_state_estimation/<experiment>_<YYYYMMDD_HHMMSS_ffffff>/`
 
 ```text
-bone_ws/
-├── src/          Force control, kinematics, motor driver, IMUs and ROS interfaces
-└── scripts/      Runtime launchers and experiment tools
-docs/             Control principles, architecture, operations and experiment guides
-results/          Recorded experiments, telemetry and analysis outputs
-hardware/         Actuator manuals and mechanism references
-agent_docs/       Retained stage records, frozen references and internal analyses
+results/dual_imu_6pus_state_estimation/e0_20261126_140308_600495/
+├── base_imu.jsonl         # Base IMU 原始姿态、角速度、比力序列 (200 Hz)
+├── platform_imu.jsonl     # Platform IMU 原始姿态、角速度、比力序列 (200 Hz)
+├── joint_feedback.jsonl   # 六轴编码器 raw_steps、几何 q、力、电流、温度 (10 Hz)
+├── driver_report.json     # 电机驱动侧总线遥测与 0 寄存器写入严格证明
+├── metadata.json          # Git 提交、几何参数快照、节点参数与环境元数据
+└── summary.json           # 丢包统计、通道有效性、重叠时长、完成度判定
 ```
 
-The Position and Torque repositories remain independent. Historical algorithms in this repository are reference material, not alternative descriptions of the current native-force control path.
+### 关键数据行样例（`joint_feedback.jsonl`）
+```json
+{
+  "stream": "joint_feedback",
+  "sequence": 0,
+  "monotonic_ns": 7179087244840,
+  "raw": {
+    "raw_steps": [1000, 999, 1002, 1000, 999, 1001],
+    "positions_meters": [0.025, 0.024975, 0.02505, 0.025, 0.024975, 0.025025],
+    "per_axis_rx_done_monotonic_ns": [7179069506503, 7179072651621, 7179075864838, 7179079114537, 7179082448966, 7179085500416],
+    "forces_g_raw": [-188, 187, 133, 1039, -199, -21],
+    "currents_ma": [0, 0, 0, 0, 0, 0],
+    "temperatures_c": [30, 30, 30, 30, 30, 30],
+    "fault_codes": [0, 0, 0, 0, 0, 0],
+    "source": 2
+  },
+  "derived": {
+    "q_geometry_m": [0.05, 0.049975, 0.05005, 0.05, 0.049975, 0.050025],
+    "q_formula": "home_stroke_m + (raw_steps-home_raw_steps)*meters_per_step"
+  }
+}
+```
 
-## 7. Documentation and References
+---
 
-| Topic | Reference |
-| --- | --- |
-| Complete navigation | [Documentation index](docs/README.md) |
-| Attitude, IK and position PI-D | [Dual-IMU control method](docs/control/dual_imu_position_force.md) |
-| Axial force, units and output boundaries | [Native force hardware](docs/hardware/native_force.md) · [Output policy](docs/control/native_capacity.md) |
-| Runtime organization | [Three-process architecture](docs/architecture/three_process.md) |
-| Startup, shutdown and Home | [Long-running operation](docs/operations/long_running.md) · [Home definition and return](docs/operations/home.md) |
-| Hardware results and validation scope | [Experiment index](docs/experiments/README.md) |
+## 6. 核心研究与工程文档索引
 
-No repository-wide license has been established. Component-level license metadata and third-party notices retain their own scope.
+- **核心研究报告与真机方案**：
+  - `docs/paper1/双IMU_闭链运动学融合_平移状态估计研究报告/双IMU与6PUS闭链运动学融合的六自由度状态估计研究报告.pdf`
+  - `docs/paper1/双IMU_闭链运动学融合_平移状态估计研究报告/核心数学公式推导.md`
+  - `docs/paper1/双IMU_闭链运动学融合_平移状态估计研究报告/真机实验方案.md`
+  - `docs/paper1/双IMU_闭链运动学融合_平移状态估计研究报告/研究报告.md`
+- **前期源码与链路审计**：
+  - `agent_docs/stages/dual_imu_6pus_state_estimation/source_data_link_audit_20261126.md`
+- **文档整理与清理记录**：
+  - `agent_docs/stages/dual_imu_6pus_state_estimation/markdown_cleanup_record_20261126.md`
+- **机构运动学与标定协议**：
+  - `bone_ws/src/pus6_kinematics/config/6pus_geometry.yaml`
+  - `docs/technical_guide/README_CN.md`
+  - `docs/archive/uart_history/`
+- **硬件规程与安全**：
+  - `docs/operations/home.md`
+  - `docs/operations/manual_recovery.md`
+  - `docs/operations/force_shutdown_history.md`

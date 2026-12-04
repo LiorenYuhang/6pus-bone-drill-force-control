@@ -1,0 +1,2 @@
+# Existing Ubuntu python3-opencv (aruco), numpy, scipy, yaml, matplotlib, pytest reused.
+pyrealsense2==2.59.2.11152

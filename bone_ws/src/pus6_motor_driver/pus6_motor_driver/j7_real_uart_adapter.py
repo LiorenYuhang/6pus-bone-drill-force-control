@@ -14,6 +14,7 @@ from typing import Callable, Deque, Protocol
 import threading
 import time
 import resource
+import select
 from serial import SerialTimeoutException
 
 # J14-A1: A0 retained-window P99=3.144ms; 100--300ms stalls are pathological.
@@ -191,6 +192,7 @@ class J7RxOwner:
         self.max_bytes = max_bytes
         self._parser = FrameStreamParser(expected_header=RSP_FRAME_HEADER)
         self._frames: Deque[Frame] = deque()
+        self._frame_rx_ns: dict[int, int | None] = {}
         self._residual_bytes = 0
         self._stale_response_count = 0
         self._motion_write_response_count = 0
@@ -206,7 +208,12 @@ class J7RxOwner:
     def residual_bytes(self) -> int:
         return self._residual_bytes
 
-    def ingest(self, data: bytes) -> tuple[Frame, ...]:
+    @property
+    def partial_bytes(self) -> int:
+        # Protocol/parser is frozen and has no public buffered-length accessor.
+        return len(self._parser._buffer)
+
+    def ingest(self, data: bytes, *, received_ns: int | None = None) -> tuple[Frame, ...]:
         if not isinstance(data, (bytes, bytearray)):
             raise J7AdapterRxError("RX data must be bytes-like")
         if not data:
@@ -225,6 +232,7 @@ class J7RxOwner:
             ):
                 self._is_motion_write_status(frame)
             self._frames.append(frame)
+            self._frame_rx_ns[id(frame)] = received_ns
             self._residual_bytes += len(frame.raw)
         if len(self._frames) > self.max_frames or self._residual_bytes > self.max_bytes:
             self._overflow_count += 1
@@ -260,6 +268,7 @@ class J7RxOwner:
         """Return one matching frame and classify all other complete frames."""
         while self._frames:
             frame = self._frames.popleft()
+            self._frame_rx_ns.pop(id(frame), None)
             self._residual_bytes -= len(frame.raw)
             if self._is_motion_write_status(frame):
                 self._motion_write_response_count += 1
@@ -283,6 +292,7 @@ class J7RxOwner:
         feedbacks: dict[int, StatusFeedback] = {}
         while self._frames:
             frame = self._frames.popleft()
+            self._frame_rx_ns.pop(id(frame), None)
             self._residual_bytes -= len(frame.raw)
             if self._is_motion_write_status(frame):
                 self._motion_write_response_count += 1
@@ -299,6 +309,7 @@ class J7RxOwner:
         """Remove pending frames and classify motion responses separately."""
         frames = tuple(self._frames)
         self._frames.clear()
+        self._frame_rx_ns.clear()
         self._residual_bytes = 0
         for frame in frames:
             if self._is_motion_write_status(frame):
@@ -310,7 +321,13 @@ class J7RxOwner:
     def take_for_consumer(self) -> tuple[Frame, ...]:
         frames = tuple(self._frames)
         self._frames.clear()
+        self._frame_rx_ns.clear()
         self._residual_bytes = 0
+        return frames
+
+    def take_timed_frames(self) -> tuple[tuple[Frame, int | None], ...]:
+        frames = tuple((frame, self._frame_rx_ns.get(id(frame))) for frame in self._frames)
+        self._frames.clear(); self._frame_rx_ns.clear(); self._residual_bytes = 0
         return frames
 
     def audit_snapshot(self) -> RxOwnerAudit:
@@ -385,6 +402,9 @@ class J7UartAdapter:
         self._read_call_count: int = 0
         self._total_bytes_read: int = 0
         self._max_read_latency_ns: int = 0
+        self._force_batch = None
+        self._force_batch_failed = False
+        self.last_force_feedback_batch = None
 
     @property
     def last_write_metric(self) -> SerialWriteMetric | None:
@@ -468,7 +488,7 @@ class J7UartAdapter:
             data = self._read_chunk()
             if not data:
                 break
-            frames.extend(self.rx_owner.ingest(data))
+            frames.extend(self.rx_owner.ingest(data, received_ns=self._clock_ns()))
         return tuple(frames)
 
     def _wait_frame_interval_locked(self) -> None:
@@ -500,6 +520,11 @@ class J7UartAdapter:
                 usage_before = resource.getrusage(resource.RUSAGE_THREAD)
             t_w_cpu_start = time.thread_time_ns()
             t_w_wall_start = time.perf_counter_ns()
+            if self._force_batch is not None and frame[4] == CMD_WR_REGISTER and int.from_bytes(frame[5:7], 'little') == TARGET_FORCE_ADDR:
+                mid = frame[3]
+                if mid in self._force_batch['axis_tx_ns']:
+                    raise J7AdapterRxError('duplicate force write in one feedback batch')
+                self._force_batch['axis_tx_ns'][mid] = self._clock_ns()
             written = None
             try:
                 try:
@@ -639,6 +664,84 @@ class J7UartAdapter:
                 feedbacks_extracted=len(feedbacks),
             )
             return feedbacks
+
+    def begin_force_feedback_batch(self, cycle_id: int) -> None:
+        """One outstanding request per ID; no queued/partial prior transaction.
+
+        A timed-out batch permanently rejects another batch on this owner.
+        Terminal read/Pause/Mode0 transactions remain available, without retry.
+        """
+        with self.uart_lock:
+            if self._force_batch_failed or self._force_batch is not None:
+                raise J7AdapterRxError('previous force feedback batch unresolved; no next batch')
+            self._ingest_available_locked()
+            if self.rx_owner.residual_frame_count or self.rx_owner.partial_bytes:
+                self._force_batch_failed = True
+                raise J7AdapterRxError('unconsumed/partial RX before force batch; no stale reuse')
+            self._force_batch = dict(cycle_id=cycle_id, begin_ns=self._clock_ns(), axis_tx_ns={},
+                axis_rx_ns={}, received_ids=[], partial_bytes=0, error=None)
+
+    def collect_force_feedback_batch(self, *, deadline_ns: int, wait_slice_s: float):
+        """Assemble six 0x32/0x27 replies within THIS 50Hz cycle.
+
+        4ms limits an event wait, not the lifetime of a partial frame. Parser
+        state survives each wait. A host read-completion timestamp is retained
+        per frame (several frames in one read legitimately share that time).
+        Protocol has no TID; single in-flight batch + terminal failure prevent
+        timed-out replies from being reused by a following control cycle.
+        """
+        with self.uart_lock:
+            batch = self._force_batch
+            if batch is None: raise J7AdapterRxError('force feedback batch not begun')
+            batch['deadline_ns'] = deadline_ns
+            feedbacks = {}; start = self._clock_ns(); cpu_start = time.thread_time_ns()
+            self._in_waiting_call_count = self._read_call_count = self._total_bytes_read = self._max_read_latency_ns = 0
+            iterations = 0
+            try:
+                if set(batch['axis_tx_ns']) != set(MOTOR_IDS):
+                    raise J7AdapterRxError('force batch did not transmit all six IDs')
+                while True:
+                    iterations += 1
+                    self._ingest_available_locked()
+                    for frame, received_ns in self.rx_owner.take_timed_frames():
+                        mid = frame.motor_id
+                        if (mid not in MOTOR_IDS or frame.command != CMD_WR_REGISTER
+                                or frame.register_addr != TARGET_FORCE_ADDR):
+                            raise J7AdapterRxError('unexpected ID/command/register in force feedback batch')
+                        if mid in feedbacks:
+                            raise J7AdapterRxError(f'duplicate feedback ID{mid} in force batch')
+                        if received_ns is None or not batch['axis_tx_ns'][mid] <= received_ns <= deadline_ns:
+                            raise J7AdapterRxError(f'ID{mid} feedback outside current batch time bounds')
+                        feedbacks[mid] = unpack_status_response(frame.raw)
+                        batch['axis_rx_ns'][mid] = received_ns
+                    batch['received_ids'] = sorted(feedbacks)
+                    batch['partial_bytes'] = self.rx_owner.partial_bytes
+                    if set(feedbacks) == set(MOTOR_IDS):
+                        if self.rx_owner.partial_bytes:
+                            raise J7AdapterRxError('extra partial response after complete force batch')
+                        batch['complete_ns'] = self._clock_ns()
+                        self._force_batch = None
+                        return feedbacks, dict(batch['axis_rx_ns'])
+                    remaining = deadline_ns - self._clock_ns()
+                    if remaining <= 0:
+                        missing = sorted(set(MOTOR_IDS) - set(feedbacks))
+                        raise J7AdapterTimeout(f'force feedback deadline: missing IDs {missing}; partial_bytes={self.rx_owner.partial_bytes}')
+                    timeout = min(wait_slice_s, remaining / 1e9)
+                    waiter = getattr(self.serial, 'wait_readable', None)  # deterministic injected serial tests
+                    if callable(waiter): waiter(timeout)
+                    elif callable(getattr(self.serial, 'fileno', None)):
+                        select.select([self.serial.fileno()], [], [], timeout)
+                    else: self._sleep_fn(min(timeout, .0001))
+            except Exception as exc:
+                batch['error'] = f'{type(exc).__name__}: {exc}'
+                batch['partial_bytes'] = self.rx_owner.partial_bytes
+                self._force_batch_failed = True; self._force_batch = None
+                raise
+            finally:
+                end = self._clock_ns(); self.last_force_feedback_batch = batch
+                self._last_rx_drain_metrics = RxDrainMetrics(start, end, end-start,
+                    time.thread_time_ns()-cpu_start, self._in_waiting_call_count, self._read_call_count,
+                    self._total_bytes_read, self._max_read_latency_ns, len(feedbacks), iterations)
 
     def _request_once_locked(
         self,

@@ -872,6 +872,11 @@ class ServoCore:
                 max_current_ma=self.config.get('max_current_ma', 500),
                 priority_motor_ids=priority_motor_ids,
                 reanchor_mode0=reanchor_mode0,
+                untouched_mode0_ids=tuple(a['motor_id'] for a in
+                    (self.force_handover_snapshot or {}).get('axes', ())
+                    if a.get('mode') == 0
+                    and a['motor_id'] not in getattr(self.writer, 'force_switch_attempted_ids', set())
+                    and a['motor_id'] not in getattr(self.writer, 'position_anchor_attempted_ids', set())),
                 allow_feedback_tolerance_anchors=self.config.get('allow_recovery_feedback_tolerance',False),
                 skip_anchor_ids=tuple(a['motor_id'] for a in
                     (getattr(self.writer, 'last_force_handover', None) or {}).get('axes', ())
@@ -1182,6 +1187,11 @@ def child_run(sock, config, bus=None, fb_sock=None):
                     return
 
                 rlist, _, _ = select.select([sock, out_fb], [], [], min(0.020, max(0.001, remaining)))
+                if config.get('joint_position_pid'):
+                    # Initialization has armed feedback ageing. Handshake waits
+                    # must preserve the same actual read-only polling as the
+                    # subsequent wait for Parent's first IK reference.
+                    core._read_positions()
                 if sock in rlist:
                     rows, _ = receive_packets(sock)
                     for row in rows:

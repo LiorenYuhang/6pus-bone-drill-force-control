@@ -1,0 +1,15 @@
+# Use only with motor_driver_node in this checkout; never load Mode3 launch files.
+pus6_motor_driver_node:
+  ros__parameters:
+    driver_architecture: legacy_single_process
+    hardware_mode: read_only
+    use_j7_servo: false
+    auto_connect: true
+    auto_configure: false
+    write_rate_hz: 0.0
+    poll_rate_hz: 10.0
+    read_mode: full_state
+    telemetry_publish_mode: inline
+    port: /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0
+    baudrate: 921600
+    timeout: 0.05

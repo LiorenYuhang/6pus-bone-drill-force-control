@@ -1,0 +1,75 @@
+{
+  "kind": "positive first-order closed-loop position, ZOH reference",
+  "rates_per_s": [
+    4.607711486738158,
+    1.9675153343085028,
+    3.4296687860012924,
+    3.2628770255751696,
+    3.587138009524309,
+    5.2918255167417385
+  ],
+  "training_end_exclusive_ns": 71668844735470,
+  "training_rows": 626,
+  "axes": [
+    {
+      "axis": 1,
+      "rate_per_s": 4.607711486738158,
+      "time_constant_s": 0.2170274772798132,
+      "train_increment_rmse_steps": 1.6466956913035142
+    },
+    {
+      "axis": 2,
+      "rate_per_s": 1.9675153343085028,
+      "time_constant_s": 0.5082552509566372,
+      "train_increment_rmse_steps": 1.4294750293905654
+    },
+    {
+      "axis": 3,
+      "rate_per_s": 3.4296687860012924,
+      "time_constant_s": 0.29157334494854137,
+      "train_increment_rmse_steps": 1.5547466505904688
+    },
+    {
+      "axis": 4,
+      "rate_per_s": 3.2628770255751696,
+      "time_constant_s": 0.30647799232449563,
+      "train_increment_rmse_steps": 1.2692861072153097
+    },
+    {
+      "axis": 5,
+      "rate_per_s": 3.587138009524309,
+      "time_constant_s": 0.27877377378424595,
+      "train_increment_rmse_steps": 1.4062733650140173
+    },
+    {
+      "axis": 6,
+      "rate_per_s": 5.2918255167417385,
+      "time_constant_s": 0.18897070525781734,
+      "train_increment_rmse_steps": 1.6313112978874549
+    }
+  ],
+  "assumptions": "local nominal model; load, friction, coupling and nonlinear native force PID omitted",
+  "hardware_write_count": 0,
+  "validation": {
+    "validation_rows": 624,
+    "one_step_RMSE_steps": [
+      2.446073786260378,
+      1.5507701297101568,
+      2.111886098003128,
+      2.3870962428258324,
+      1.8260654153089282,
+      2.463915876100308
+    ],
+    "free_run_RMSE_steps": [
+      24.096608739671563,
+      27.477940825213878,
+      26.230575145022286,
+      32.56194791115778,
+      21.555557998109702,
+      21.357029338223615
+    ],
+    "validation_start_ns": 71668866811648,
+    "model_error_not_measurement_noise": true
+  },
+  "source": "results/dual_imu_6pus_state_estimation/Stage_G21_offline_20261129_01/replay/execution_model.json"
+}

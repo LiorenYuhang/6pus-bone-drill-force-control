@@ -1,0 +1,17 @@
+{
+  "labels": [
+    {"run": "fixture", "anchor_ns": 1000, "state_ns": 1150, "target_rx_ns": 1200, "ready_ns": 1300, "axis": 0, "q_meas_m": 0.050025},
+    {"run": "fixture", "anchor_ns": 1000, "state_ns": 1150, "target_rx_ns": 1210, "ready_ns": 1300, "axis": 1, "q_meas_m": 0.050025}
+  ],
+  "online": [
+    {"run": "fixture", "anchor_ns": 1000, "state_ns": 1150, "target_rx_ns": 1200, "ready_ns": 1300, "axis": 0, "valid": true, "q_pred_m": 0.050017, "max_source_available_ns": 1140, "frozen_ns": 1160, "capture_seq": 7},
+    {"run": "fixture", "anchor_ns": 1000, "state_ns": 1150, "target_rx_ns": 1210, "ready_ns": 1300, "axis": 1, "valid": true, "q_pred_m": 0.050013, "max_source_available_ns": 1140, "frozen_ns": 1160, "capture_seq": 7}
+  ],
+  "offline": [
+    {"run": "fixture", "anchor_ns": 1000, "state_ns": 1150, "target_rx_ns": 1200, "ready_ns": 1300, "axis": 0, "valid": true, "q_pred_m": 0.050015, "max_source_available_ns": 1150, "frozen_ns": 1150},
+    {"run": "fixture", "anchor_ns": 1000, "state_ns": 1150, "target_rx_ns": 1210, "ready_ns": 1300, "axis": 1, "valid": true, "q_pred_m": 0.050016, "max_source_available_ns": 1150, "frozen_ns": 1150}
+  ],
+  "captures": [
+    {"run": "fixture", "sequence": 7, "stamp_ns": 1150, "anchor_ns": 1000, "captured_ns": 1160, "max_source_available_ns": 1140, "valid": true, "q_pred_m": [0.050017, 0.050013, 0.05, 0.05, 0.05, 0.05]}
+  ]
+}

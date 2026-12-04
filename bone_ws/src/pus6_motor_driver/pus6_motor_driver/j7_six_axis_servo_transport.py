@@ -375,6 +375,11 @@ class J7SixAxisServoTransport:
                         encoded[idx] = encode_signed_i16_to_u16(int(round(fresh_force)))
                     row['hold_force_g'] = encoded[idx] - 65536 if encoded[idx] >= 32768 else encoded[idx]
                     row['switch_attempted'] = True
+                    # Session history includes attempted writes with lost ACKs.
+                    # Terminal read-only reconciliation must never admit these axes.
+                    if not hasattr(self, 'force_switch_attempted_ids'):
+                        self.force_switch_attempted_ids = set()
+                    self.force_switch_attempted_ids.add(mid)
                     row['final_mode'] = None  # write/ACK loss can leave an uncertain mode
                     response = self.bus.request(
                         pack_write_register_cmd(mid, CONTROL_MODE_ADDR, [MODE_FORCE, 0, encoded[idx]]),
@@ -475,6 +480,9 @@ class J7SixAxisServoTransport:
         if not isinstance(position, int) or not 0 <= position <= 2000:
             raise ServoTransportError(f"ID{motor_id} invalid position anchor {position}")
         force_word = self._read_register_locked(motor_id, TARGET_FORCE_ADDR)
+        if not hasattr(self, 'position_anchor_attempted_ids'):
+            self.position_anchor_attempted_ids = set()
+        self.position_anchor_attempted_ids.add(motor_id)
         response = self.bus.request(
             pack_write_register_cmd(motor_id, CONTROL_MODE_ADDR,
                                     [MODE_POSITION, 0, force_word, 0, position]),
@@ -808,8 +816,13 @@ class J7SixAxisServoTransport:
             t_drain_start_ns = self._clock_ns()
             t_drain_cpu_start = time.thread_time_ns()
             try:
-                residual_before = self._prepare_motion_rx_locked()
-            except RxSafetyError:
+                begin_batch = getattr(self.bus, "begin_force_feedback_batch", None)
+                if callable(begin_batch):
+                    begin_batch(cycle_id)
+                    residual_before = 0
+                else:
+                    residual_before = self._prepare_motion_rx_locked()
+            except Exception:
                 self._delivery_uncertain = True
                 self.stop("rx_safety_failure")
                 raise
@@ -927,7 +940,24 @@ class J7SixAxisServoTransport:
             cum_read_calls = 0
             cum_bytes_read = 0
             max_read_lat_ns = 0
-            if drain_fn is not None:
+            collect_batch = getattr(self.bus, "collect_force_feedback_batch", None)
+            if callable(collect_batch):
+                try:
+                    feedbacks, feedback_rx_done_ns = collect_batch(
+                        deadline_ns=cycle_start_ns + self.period_ns,
+                        wait_slice_s=self.rx_drain_budget_s,
+                    )
+                except Exception:
+                    self._delivery_uncertain = True
+                    self.stop("force_feedback_receive_failure")
+                    raise
+                rx_m = self.bus.last_rx_drain_metrics
+                drain_iterations = rx_m.drain_iterations
+                cum_in_waiting_calls = rx_m.in_waiting_calls
+                cum_read_calls = rx_m.read_calls
+                cum_bytes_read = rx_m.bytes_read
+                max_read_lat_ns = rx_m.max_read_latency_ns
+            elif drain_fn is not None:
                 deadline_ns = self._clock_ns() + int(self.rx_drain_budget_s * 1e9)
                 while True:
                     drain_iterations += 1

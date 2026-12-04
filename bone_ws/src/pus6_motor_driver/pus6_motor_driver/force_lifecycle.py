@@ -14,7 +14,7 @@ from .safety import FEEDBACK_POSITION_TOLERANCE_STEPS
 def finish_force_control(writer, *, reason, pause=None, pause_first=False,
                          allow_pause_fallback=True, observation_s=.02,
                          max_current_ma=500, skip_anchor_ids=(), allow_feedback_tolerance_anchors=False,
-                         priority_motor_ids=(), reanchor_mode0=False):
+                         priority_motor_ids=(), reanchor_mode0=False, untouched_mode0_ids=()):
     priority=tuple(priority_motor_ids)
     if len(set(priority))!=len(priority) or any(type(mid) is not int or mid not in range(1,7) for mid in priority):
         raise ValueError('terminal priority requires unique motor IDs 1..6')
@@ -98,6 +98,17 @@ def finish_force_control(writer, *, reason, pause=None, pause_first=False,
                 axis['target_position_steps'] = writer._read_register_locked(mid, 0x29)
                 axis['anchor_confirmed'] = (axis['final_mode'] == 0 and
                     axis['target_position_steps'] == axis['anchor_steps'])
+                axis['initial_anchor_confirmed'] = axis['anchor_confirmed']
+                axis['readonly_recheck_eligible'] = bool(
+                    mid in untouched_mode0_ids and mode == 0 and axis['final_mode'] == 0
+                    and mid not in skip_anchor_ids
+                    and mid not in getattr(writer, 'force_switch_attempted_ids', set())
+                    and mid not in getattr(writer, 'position_anchor_attempted_ids', set())
+                    and not reanchor_mode0
+                    and not axis.get('mode0_endpoint_target_repaired'))
+                if not axis['anchor_confirmed']:
+                    axis['initial_anchor_mismatch'] = dict(
+                        expected=axis['anchor_steps'], actual=axis['target_position_steps'])
             except Exception as exc:
                 axis['error'] = f'{type(exc).__name__}: {exc}'
                 # A lost write ACK is delivery-uncertain. Read-only inventory,
@@ -107,7 +118,8 @@ def finish_force_control(writer, *, reason, pause=None, pause_first=False,
                 except Exception:
                     pass
         report['axes'].sort(key=lambda axis:axis['motor_id'])
-        if allow_pause_fallback and not all(a['anchor_confirmed'] for a in report['axes']):
+        if allow_pause_fallback and any(not a['anchor_confirmed'] and
+                not a.get('readonly_recheck_eligible') for a in report['axes']):
             request_pause()
         for axis in report['axes']:
             samples = []
@@ -116,9 +128,11 @@ def finish_force_control(writer, *, reason, pause=None, pause_first=False,
                     if observation_s:
                         time.sleep(observation_s)
                     status = Motor(writer.bus, axis['motor_id']).read_status()
+                    status_rx_ns = time.monotonic_ns()
                     mode = writer._read_register_locked(axis['motor_id'], 0x25)
                     axis['final_mode'] = mode
-                    samples.append(dict(position_steps=status.current_position,
+                    samples.append(dict(status_rx_monotonic_ns=status_rx_ns,
+                        mode_rx_monotonic_ns=time.monotonic_ns(),position_steps=status.current_position,
                         target_position_steps=status.target_position,
                         current_ma=status.current_mA, fault_code=status.error_code, mode=mode))
                 axis['observations'] = samples
@@ -129,13 +143,21 @@ def finish_force_control(writer, *, reason, pause=None, pause_first=False,
                         try:validate_feedback_position_steps(position);return True
                         except ValueError:return False
                     return 0<=position<=2000
-                axis['observation_confirmed'] = bool(axis['anchor_confirmed'] and
+                strict_stationary = bool(
                     max(positions)-min(positions) <= 1 and
                     all(observed_position_valid(r['position_steps']) and r['mode'] == 0
                         and r['target_position_steps'] == axis['anchor_steps']
-                        and abs(r['position_steps']-axis['anchor_steps']) <= allowed_error
-                        and abs(r['current_ma']) <= max_current_ma and not r['fault_code']
+                        and abs(r['position_steps']-axis['anchor_steps']) <=
+                            (2 if axis.get('readonly_recheck_eligible') and not axis['anchor_confirmed'] else allowed_error)
+                        and abs(r['current_ma']) <=
+                            (min(max_current_ma,1500) if axis.get('readonly_recheck_eligible') and not axis['anchor_confirmed'] else max_current_ma)
+                        and not r['fault_code']
                         for r in samples))
+                if (not axis['anchor_confirmed'] and axis.get('readonly_recheck_eligible')
+                        and not axis.get('error') and strict_stationary):
+                    axis['anchor_confirmed'] = True
+                    axis['anchor_confirmation_source'] = 'three_complete_readonly_states'
+                axis['observation_confirmed'] = bool(axis['anchor_confirmed'] and strict_stationary)
             except Exception as exc:
                 axis['observation_error'] = str(exc)
         confirmed = all(a['observation_confirmed'] for a in report['axes'])

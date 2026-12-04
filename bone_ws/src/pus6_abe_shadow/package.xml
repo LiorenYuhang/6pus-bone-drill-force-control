@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>pus6_abe_shadow</name>
+  <version>0.1.0</version>
+  <description>Read-only parallel A/B/E estimation from time-stamped 6PUS sensor streams.</description>
+  <maintainer email="dev@example.com">lyapunov</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>pus6_msgs</exec_depend>
+  <exec_depend>pus6_kinematics</exec_depend>
+  <exec_depend>pus6_force_control</exec_depend>
+  <exec_depend>pus6_state_estimation</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

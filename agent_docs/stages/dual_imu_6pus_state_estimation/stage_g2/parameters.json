@@ -1,0 +1,14 @@
+{
+  "selected_filter": "retained_G1_equal_poles",
+  "retained_corner_hz": 0.08,
+  "candidate_bias_corner_hz": 0.03,
+  "candidate_integration_corner_hz": 0.08,
+  "translation_design_band_hz": 0.35,
+  "condition_request": true,
+  "allocate_cartesian_axes": true,
+  "native_attitude_gains_modified": false,
+  "native_PID_UART_limits_modified": false,
+  "conditioner_scope": "task-space engineering amplitude budget at design frequency; not assumed manual-input frequency",
+  "Cartesian_refinement_trust_steps": 1,
+  "rejected_default_candidates": ["slow .03Hz washout increased static false displacement", "Butterworth .08/.09Hz plus .25Hz request budget did not improve combined simulation XYZ"]
+}

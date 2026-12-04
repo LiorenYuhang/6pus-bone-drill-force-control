@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "core": {
+    "epoch_ns": 1000000000,
+    "imu_period_ms": 5,
+    "encoder_period_ms": 20,
+    "imu_timeout_ms": 25,
+    "encoder_timeout_ms": 150,
+    "nominal_horizon_ms": 16.5,
+    "maximum_recovery_ms": 50,
+    "minimum_warmup_batches": 4,
+    "fixed_cv_first_axis_ms": 20,
+    "fixed_cv_other_axes_ms": [20, 40, 130],
+    "numeric_atol_m": 1e-10
+  },
+  "quantization": {
+    "batches": 12,
+    "batch_period_ms": 20,
+    "encoder_step_um": 25,
+    "maximum_rejected_weight": 1e-12,
+    "minimum_cross_grid_weight": 0.1,
+    "audit_static_error_um": [4, 2],
+    "distinct_fixed_axis_offset_steps": [0, 2, 4, 6, 8, 10],
+    "distinct_static_error_um": [8, 2]
+  },
+  "map": {
+    "seed": 61202,
+    "random_valid_cases": 24,
+    "max_condition_number": 1000000,
+    "solution_atol": 1e-6,
+    "normalized_objective_atol": 1e-9,
+    "boundary_hessian": [[2, 1], [1, 2]],
+    "boundary_unconstrained": [1.4, 0.4],
+    "boundary_constrained": [1, 0.6]
+  },
+  "ros2": {
+    "source_hz": [199, 201],
+    "joint_source_hz": [49, 51],
+    "output_hz": [198, 202],
+    "warmup_s": 5,
+    "measurement_s": 30,
+    "max_sequence_loss_fraction": 0.01,
+    "max_nonmonotonic_sequences": 0,
+    "gap_p99_ms": 10,
+    "gap_max_ms": 20,
+    "lowest_one_second_output_count": 195,
+    "state_to_receive_p99_ms": 10,
+    "max_invalid_packets_nominal": 0
+  },
+  "pairing": {
+    "historical_runs": ["shadow", "quiet", "y_active", "m1", "stage_d2", "stage_e1_2", "stage_g1", "stage_g21", "stage_g22_active", "stage_g22_real"],
+    "anchor_stride": 3,
+    "historical_horizon_batches": 1,
+    "min_common_fraction_of_planned": 0.99,
+    "label_atol_m": 1e-12
+  }
+}

@@ -94,42 +94,42 @@ force_active_stabilization:
     - 14.709975
     - 14.709975
     max_rate_g_s:
-    - 500.0
-    - 500.0
-    - 500.0
-    - 500.0
-    - 500.0
-    - 500.0
+    - 5000.0
+    - 5000.0
+    - 5000.0
+    - 5000.0
+    - 5000.0
+    - 5000.0
     execution_backend: joint_position_force
     fault_stop_policy: external_mode3_hold
     joint_kp_n_m:
-    - 8000.0
-    - 8000.0
-    - 8000.0
-    - 8000.0
-    - 8000.0
-    - 8000.0
+    - 20000.0
+    - 20000.0
+    - 20000.0
+    - 20000.0
+    - 20000.0
+    - 20000.0
     joint_ki_n_m_s:
-    - 6000.0
-    - 6000.0
-    - 6000.0
-    - 6000.0
-    - 6000.0
-    - 6000.0
+    - 10000.0
+    - 10000.0
+    - 10000.0
+    - 10000.0
+    - 10000.0
+    - 10000.0
     joint_kd_n_s_m:
-    - 5000.0
-    - 5000.0
-    - 5000.0
-    - 5000.0
-    - 5000.0
-    - 5000.0
+    - 1000.0
+    - 1000.0
+    - 1000.0
+    - 1000.0
+    - 1000.0
+    - 1000.0
     joint_integral_limit_n:
-    - 2.5
-    - 2.5
-    - 2.5
-    - 2.5
-    - 2.5
-    - 2.5
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
     joint_increment_limit_n:
     - 4.0
     - 4.0
@@ -151,12 +151,15 @@ force_active_stabilization:
     - 0.07
     - 0.07
     - 0.07
-    joint_max_tracking_error_m: 0.0025
-    joint_max_reference_speed_m_s: 0.0001
+    joint_max_tracking_error_m: 0.020
+    joint_max_reference_speed_m_s: 0.017
     joint_derivative_filter_tau_s: 0.04
-    joint_position_deadband_m: 2.5e-05
+    joint_position_deadband_m: 1.25e-05
     joint_use_latest_feedback: true
-    joint_active_braking: true
+    joint_active_braking: false
+    joint_continuous_velocity: true
+    joint_integrate_while_moving: true
+    joint_integral_from_measured_error: true
     joint_velocity_window_s: 0.08
     joint_velocity_noise_span_m: 3.75e-05
     joint_prediction_horizon_s: 0.02

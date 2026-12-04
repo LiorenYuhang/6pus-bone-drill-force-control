@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">6PUS 双 IMU 六自由度主动稳定研究阶段路线图</title>
+<desc id="desc">原 Force 姿态基线与双 IMU 基础已有成果，下一步优先惯性响应辨识，随后单轴平移、三轴协同、六自由度联合及论文验证。平移抑振尚未通过。</desc>
+<rect width="1600" height="900" fill="#f4f7fb"/>
+<text x="52" y="65" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="40" font-weight="bold" fill="#18283c">6PUS 双 IMU 六自由度主动稳定研究路线</text>
+<text x="54" y="104" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="22" font-weight="normal" fill="#52647b">博士课题总体路线  |  双 IMU 各 200 Hz + 六轴编码器约 50 Hz  |  2026-11-29</text>
+<rect x="52" y="132" width="1496" height="122" rx="16" fill="#e8eef7"/>
+<text x="76" y="169" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="23" font-weight="bold" fill="#176650">已有成果</text>
+<text x="218" y="169" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="24" font-weight="normal" fill="#18283c">原 Force 三轴姿态基线；双 IMU 外参、FK/观测器；多轮六自由度运行记录</text>
+<text x="76" y="211" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="23" font-weight="bold" fill="#b04f23">当前缺口</text>
+<text x="218" y="211" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="24" font-weight="normal" fill="#18283c">XYZ 真实抑振尚未通过；G2.1 零人为扰动自主平移；G2.2 仅离线 / Mock</text>
+<text x="52" y="302" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="23" font-weight="bold" fill="#18283c">研究阶段（0–6）</text>
+<text x="1090" y="302" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="18" font-weight="normal" fill="#52647b">历史 A–G2.2 为开发编号，不能视为性能通过</text>
+<rect x="52" y="326" width="200" height="284" rx="14" fill="#eef8f4" stroke="#2f8b70" stroke-width="1"/>
+<rect x="68" y="341" width="84" height="31" rx="7" fill="#2f8b70"/>
+<text x="79" y="364" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="19" font-weight="bold" fill="#ffffff">Stage 0</text>
+<text x="68" y="408" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">原始姿态</text>
+<text x="68" y="442" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">稳定基线</text>
+<text x="68" y="479" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="18" font-weight="bold" fill="#2f8b70">已有真机依据</text>
+<line x1="68" y1="497" x2="236" y2="497" stroke="#cfdae7" stroke-width="1"/>
+<text x="68" y="530" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">保留 Force LADRC</text>
+<text x="68" y="560" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">统一姿态对照</text>
+<text x="68" y="590" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">真实输出作为基线</text>
+<line x1="254" y1="458" x2="265" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="261" y1="454" x2="266" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="261" y1="462" x2="266" y2="458" stroke="#8096b0" stroke-width="2"/>
+<rect x="268" y="326" width="200" height="284" rx="14" fill="#eef8f4" stroke="#2f8b70" stroke-width="1"/>
+<rect x="284" y="341" width="84" height="31" rx="7" fill="#2f8b70"/>
+<text x="295" y="364" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="19" font-weight="bold" fill="#ffffff">Stage 1</text>
+<text x="284" y="408" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">双 IMU 与</text>
+<text x="284" y="442" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">运动学基础</text>
+<text x="284" y="479" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="18" font-weight="bold" fill="#2f8b70">主要基础已具备</text>
+<line x1="284" y1="497" x2="452" y2="497" stroke="#cfdae7" stroke-width="1"/>
+<text x="284" y="530" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">外参 · 坐标 · 杆臂</text>
+<text x="284" y="560" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">时间 · FK/IK · 状态</text>
+<text x="284" y="590" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">保留 ESKF / Stage C</text>
+<line x1="470" y1="458" x2="481" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="477" y1="454" x2="482" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="477" y1="462" x2="482" y2="458" stroke="#8096b0" stroke-width="2"/>
+<rect x="484" y="326" width="200" height="284" rx="14" fill="#fff5df" stroke="#c87b16" stroke-width="3"/>
+<rect x="500" y="341" width="84" height="31" rx="7" fill="#c87b16"/>
+<text x="511" y="364" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="19" font-weight="bold" fill="#ffffff">Stage 2</text>
+<text x="500" y="408" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">双 IMU</text>
+<text x="500" y="442" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">惯性响应辨识</text>
+<text x="500" y="479" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="18" font-weight="bold" fill="#c87b16">下一步唯一优先</text>
+<line x1="500" y1="497" x2="668" y2="497" stroke="#cfdae7" stroke-width="1"/>
+<text x="500" y="530" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">零扰动 → X / Y / Z</text>
+<text x="500" y="560" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">幅相 · 相干 · 耦合</text>
+<text x="500" y="590" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">确定可用轴与频带</text>
+<line x1="686" y1="458" x2="697" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="693" y1="454" x2="698" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="693" y1="462" x2="698" y2="458" stroke="#8096b0" stroke-width="2"/>
+<rect x="700" y="326" width="200" height="284" rx="14" fill="#f1f6fd" stroke="#3972b6" stroke-width="1"/>
+<rect x="716" y="341" width="84" height="31" rx="7" fill="#3972b6"/>
+<text x="727" y="364" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="19" font-weight="bold" fill="#ffffff">Stage 3</text>
+<text x="716" y="408" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">单轴平移</text>
+<text x="716" y="442" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">主动抑振</text>
+<text x="716" y="479" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="18" font-weight="bold" fill="#3972b6">待真机性能验证</text>
+<line x1="716" y1="497" x2="884" y2="497" stroke="#cfdae7" stroke-width="1"/>
+<text x="716" y="530" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">前馈 / 反馈 / 联合</text>
+<text x="716" y="560" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">X、Y、Z 分别验证</text>
+<text x="716" y="590" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">实际响应下降才通过</text>
+<line x1="902" y1="458" x2="913" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="909" y1="454" x2="914" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="909" y1="462" x2="914" y2="458" stroke="#8096b0" stroke-width="2"/>
+<rect x="916" y="326" width="200" height="284" rx="14" fill="#f1f6fd" stroke="#3972b6" stroke-width="1"/>
+<rect x="932" y="341" width="84" height="31" rx="7" fill="#3972b6"/>
+<text x="943" y="364" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="19" font-weight="bold" fill="#ffffff">Stage 4</text>
+<text x="932" y="408" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">XYZ 平移</text>
+<text x="932" y="442" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">协调控制</text>
+<text x="932" y="479" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="18" font-weight="bold" fill="#3972b6">待研究</text>
+<line x1="932" y1="497" x2="1100" y2="497" stroke="#cfdae7" stroke-width="1"/>
+<text x="932" y="530" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">三轴耦合与能力分配</text>
+<text x="932" y="560" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">低频构型管理 / 回中</text>
+<text x="932" y="590" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">逐轴确认真实收益</text>
+<line x1="1118" y1="458" x2="1129" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="1125" y1="454" x2="1130" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="1125" y1="462" x2="1130" y2="458" stroke="#8096b0" stroke-width="2"/>
+<rect x="1132" y="326" width="200" height="284" rx="14" fill="#f1f6fd" stroke="#3972b6" stroke-width="1"/>
+<rect x="1148" y="341" width="84" height="31" rx="7" fill="#3972b6"/>
+<text x="1159" y="364" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="19" font-weight="bold" fill="#ffffff">Stage 5</text>
+<text x="1148" y="408" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">六自由度</text>
+<text x="1148" y="442" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">联合稳定</text>
+<text x="1148" y="479" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="18" font-weight="bold" fill="#3972b6">待研究</text>
+<line x1="1148" y1="497" x2="1316" y2="497" stroke="#cfdae7" stroke-width="1"/>
+<text x="1148" y="530" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">保留姿态 + XYZ</text>
+<text x="1148" y="560" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">同约束、可比输入</text>
+<text x="1148" y="590" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">验证姿态代价与收益</text>
+<line x1="1334" y1="458" x2="1345" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="1341" y1="454" x2="1346" y2="458" stroke="#8096b0" stroke-width="2"/>
+<line x1="1341" y1="462" x2="1346" y2="458" stroke="#8096b0" stroke-width="2"/>
+<rect x="1348" y="326" width="200" height="284" rx="14" fill="#f1f6fd" stroke="#3972b6" stroke-width="1"/>
+<rect x="1364" y="341" width="84" height="31" rx="7" fill="#3972b6"/>
+<text x="1375" y="364" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="19" font-weight="bold" fill="#ffffff">Stage 6</text>
+<text x="1364" y="408" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">真机验证</text>
+<text x="1364" y="442" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#18283c">与论文研究</text>
+<text x="1364" y="479" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="18" font-weight="bold" fill="#3972b6">待研究</text>
+<line x1="1364" y1="497" x2="1532" y2="497" stroke="#cfdae7" stroke-width="1"/>
+<text x="1364" y="530" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">随机 · 组合 · 消融</text>
+<text x="1364" y="560" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">重复性 · 鲁棒性</text>
+<text x="1364" y="590" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="17" font-weight="normal" fill="#41536b">明确有效域和失败</text>
+<rect x="52" y="640" width="1496" height="91" rx="14" fill="#17334f"/>
+<text x="76" y="676" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="22" font-weight="bold" fill="#acc8e8">研究架构</text>
+<text x="220" y="676" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="25" font-weight="bold" fill="#ffffff">Base 扰动前馈 + Platform 惯性反馈 + 编码器/FK 相对约束 → 六轴协调</text>
+<text x="220" y="710" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="20" font-weight="normal" fill="#d4e2f2">先证明有限频带实际抑振；新架构尚待实验验证。机械回中管理相对构型。</text>
+<rect x="52" y="750" width="1496" height="99" rx="14" fill="#ffffff" stroke="#dae3ef" stroke-width="1"/>
+<text x="76" y="785" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="22" font-weight="bold" fill="#a36410">首次实验</text>
+<text x="220" y="785" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="24" font-weight="normal" fill="#18283c">原姿态控制 + 新增 XYZ 不下发：零人为扰动 → X 向小幅扰动 → 输入/输出辨识</text>
+<text x="220" y="822" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="21" font-weight="normal" fill="#52647b">统一评价：幅值比 · 相位/相干 · XYZ 分轴 · 姿态 · 执行占用 · 时序 · 自主运动</text>
+<text x="54" y="881" font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif" font-size="20" font-weight="normal" fill="#52647b">边界：不默认外部定位；不承诺长期无漂移世界 XYZ；保持原机械与安全约束。软件 PASS ≠ 真机抑振通过。</text>
+</svg>

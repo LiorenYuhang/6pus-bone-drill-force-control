@@ -15,6 +15,15 @@ from .mode3_process_policy import force_limits, policy_summary
 from .six_axis_force_drive import SixAxisForceDrive
 from .process_recording import AsyncRecords, AsyncSerialTrace
 
+def validate_imu_timestamps(attitude,now,limits):
+    imu=attitude['imu'];latest=attitude.get('latest_imu',imu)
+    def stale(sample):
+        return any(not 0<=now-sample.get(name+'_timing',{}).get('latest_rx_ns',sample['sample_ns'])<=limits.get(name,.1)*1e9 for name in ('base','platform'))
+    if 'latest_imu' in attitude and stale(latest):raise RuntimeError('latest IMU orientation stale in Child')
+    # Never refresh the computation's source timestamps with live monitor data.
+    if stale(imu):raise RuntimeError('IMU orientation stale in Child')
+    return latest
+
 
 class JointReferenceState(CommandState):
     """Retain only the newest whole IK reference, never queue force commands."""
@@ -42,12 +51,17 @@ class JointPositionServoCore(ServoCore):
     def __init__(self,config,bus=None):
         limits=force_limits()
         config=dict(config,min_force_n=list(limits.min_force_n),max_force_n=list(limits.max_force_n))
+        uart_start_ns=time.monotonic_ns()
         super().__init__(config,bus)
+        uart_end_ns=time.monotonic_ns()
         self.bus.timeout_s=.05  # same Force maintenance RPC timeout as the existing entry
         # This adapter records the existing J14 timing/health fields below;
         # do not emit an empty legacy recorder as a zero-stall measurement.
         self.rec.enabled=False;self.rec._dumped=True
         self.records=AsyncRecords(self.out);self.trace=None
+        self.records.submit('startup_timing.jsonl',dict(event='uart_initialization',
+            start_ns=uart_start_ns,end_ns=uart_end_ns,ns=uart_end_ns))
+        self.first_reference_recorded=False;self.first_wait_poll_recorded=False
         if self.serial is not None:
             self.trace=AsyncSerialTrace(self.serial,self.out,self.records)
             self.serial=self.bus.serial=self.trace
@@ -59,7 +73,10 @@ class JointPositionServoCore(ServoCore):
         self.reference_ready_ns=None
 
     def initialize(self):
+        begin=time.monotonic_ns()
         ready=super().initialize()  # maintenance_only: actual Mode 0, no motion write
+        self.records.submit('startup_timing.jsonl',dict(event='initial_six_axis_feedback',
+            start_ns=begin,end_ns=time.monotonic_ns(),rx_ns=list(self.rx_ns)))
         self._read_positions()
         self.initial=list(self.positions)
         self.device_limits=[(Motor(self.bus,i).read_register(0x24).values[0],
@@ -72,16 +89,24 @@ class JointPositionServoCore(ServoCore):
         self.lower=np.array([max(g.normal_motion_min_steps,g.absolute_raw_min_steps,x[0]) for x in self.device_limits])
         self.upper=np.array([min(g.normal_motion_max_steps,g.absolute_raw_max_steps,g.software_command_max_steps,x[1]) for x in self.device_limits])
         self._check_positions(self.positions)
+
         self.hold=self.prepare_force_handover()['holding_forces_g']
         self.command=JointReferenceState(self.config['epoch'],self.positions)
         ready.update(positions=self.initial,device_limits=self.device_limits,hold_forces_g=self.hold,
             device_protection_registers=self.device_protection,output_policy=policy_summary())
+        self.records.submit('startup_timing.jsonl',dict(event='child_initialization_complete',
+            ns=time.monotonic_ns(),rx_ns=list(self.rx_ns),positions=list(self.positions)))
         return ready
 
     def _check_positions(self,positions):
         q=np.asarray(positions)
         if (q<self.lower).any() or (q>self.upper).any():
             raise RuntimeError('ACTUAL_POSITION_MECHANICAL_BOUND: '+str(list(positions)))
+        # Requested zero-displacement regression only: existing hold tolerance.
+        static_limit=self.config.get('static_hold_max_displacement_steps')
+        if static_limit is not None and hasattr(self,'initial'):
+            if max(abs(a-b) for a,b in zip(positions,self.initial))>static_limit:
+                raise RuntimeError('STATIC_HOLD_DISPLACEMENT: measured start hold exceeded existing tolerance')
 
     def _ingest(self,statuses,stamps,start):
         if set(statuses)!=set(range(1,7)) or set(stamps)!=set(range(1,7)):
@@ -121,11 +146,21 @@ class JointPositionServoCore(ServoCore):
     def _enter(self,cmd):
         self.records.submit('child_lifecycle.jsonl',dict(event='mode3_handover_begin',
             ns=time.monotonic_ns(),**self._reference_state(cmd)))
-        def verify(_):
+        def prepare(mid):
+            self.records.submit('startup_timing.jsonl',dict(event='mode3_axis_switch_begin',
+                motor_id=mid,ns=time.monotonic_ns()))
+            return self.hold[mid-1]
+        def acknowledged(mid,status):
+            self.records.submit('startup_timing.jsonl',dict(event='mode3_axis_write_acknowledged',
+                motor_id=mid,ns=time.monotonic_ns()))
+        def verify(mid):
+            self.records.submit('startup_timing.jsonl',dict(event='mode3_axis_readback_confirmed',
+                motor_id=mid,ns=time.monotonic_ns()))
             self._read_positions()
             if max(abs(a-b) for a,b in zip(self.positions,self.initial))>6:
                 raise RuntimeError('Mode 3 handover displacement exceeds 6 steps')
-        self.enter_force_mode_with_handover(self.hold,static_baseline_g=self.hold,axis_verifier=verify)
+        self.enter_force_mode_with_handover(self.hold,static_baseline_g=self.hold,axis_verifier=verify,
+            axis_preparer=prepare,axis_status_verifier=acknowledged)
         inventory=self._inventory()
         if [r['mode'] for r in inventory]!=[3]*6 or [r['target_g'] for r in inventory]!=list(self.hold):
             raise RuntimeError('Mode 3 / holding force readback mismatch')
@@ -171,6 +206,7 @@ class JointPositionServoCore(ServoCore):
 
     def cycle(self,expected_ns,hold_for_ipc_backlog=False):
         now=time.monotonic_ns()
+        perf_cpu_start=time.process_time_ns() if self.config.get('realtime_diagnostics') else 0
         if not hold_for_ipc_backlog:self.accepted_reference=self.command.latest
         cmd=self.accepted_reference
         try:
@@ -185,14 +221,25 @@ class JointPositionServoCore(ServoCore):
                 if cmd is None or cmd['publish_ns']<self.started_ns or hold_for_ipc_backlog:
                     self._read_positions()  # retain actual feedback/protections at holding bias
                     return self._packet()
-            if cmd is None:return self._packet()
+            if cmd is None:
+                # The watchdog is already armed by initialization. Keep actual
+                # feedback fresh while Parent prepares its first reference;
+                # never re-date cached measurements or reset the watchdog.
+                poll_start=time.monotonic_ns()
+                self._read_positions()
+                if not self.first_wait_poll_recorded:
+                    self.records.submit('startup_timing.jsonl',dict(event='first_waiting_reference_poll',
+                        start_ns=poll_start,end_ns=time.monotonic_ns(),rx_ns=list(self.rx_ns)))
+                    self.first_wait_poll_recorded=True
+                return self._packet()
+            if not self.first_reference_recorded:
+                self.records.submit('startup_timing.jsonl',dict(event='first_reference_received',
+                    ns=now,publish_ns=cmd['publish_ns'],receive_ns=cmd.get('receive_ns'),rx_ns=list(self.rx_ns)))
+                self.first_reference_recorded=True
             if now-cmd['publish_ns']>self.command.timeout_ns:
                 raise RuntimeError('IK_target_timeout: terminal handover required')
             imu=cmd['attitude']['imu']
-            if any(not 0<=now-imu.get(name+'_timing',{}).get('latest_rx_ns',imu['sample_ns'])<=
-                   self.config.get('imu_age_limits_s',{}).get(name,.1)*1e9
-                   for name in ('base','platform')):
-                raise RuntimeError('IMU orientation stale in Child')
+            latest_imu=validate_imu_timestamps(cmd['attitude'],now,self.config.get('imu_age_limits_s',{}))
             if self.pid is None:
                 self._enter(cmd)
                 return self._packet()  # admit a fresh queued IMU/IK command after the handover
@@ -217,7 +264,8 @@ class JointPositionServoCore(ServoCore):
             self.last_command_force_g=list(forces)
             final_integral_blocked=self.pid.track_applied(np.array(g_to_n(forces))-np.array(g_to_n(self.hold)))
             force_limited=(abs(np.array(command['requested_forces_n'])-command['limited_forces_n'])>1e-10).tolist()
-            self.pending['stage']='feedback_ingest'
+            self.pending.update(stage='feedback_ingest', force_response_ids=sorted(audit.feedbacks),
+                force_response_rx_ns=audit.feedback_rx_done_ns)
             self._ingest(audit.feedbacks,audit.feedback_rx_done_ns,audit.cycle_start_ns)
             self.pending['stage']='mode_and_force_readback'
             monitor=self._monitor_one()
@@ -232,12 +280,17 @@ class JointPositionServoCore(ServoCore):
                 target_pose_m_rad=cmd['target_pose_m_rad'],target_positions_steps=cmd['target_steps'],
                 actual_positions_steps=list(self.positions),position_error_steps=(np.array(cmd['target_steps'])-self.positions).tolist(),
                 pid=diag,pid_input_rx_ns=stamps,pid_output_g=(delta/NOMINAL_N_PER_G).tolist(),
-                target_force_g=forces,target_force_27_g_readback=None,register_monitor=monitor,
+                target_force_g=forces,force_response_ids=self.pending['force_response_ids'],
+                target_force_27_g_readback=None,register_monitor=monitor,
                 absolute_force_limited_axes=force_limited,final_integral_blocked_axes=final_integral_blocked,
                 force_2c_g=list(self.forces_g_raw),currents_ma=list(self.currents),fault_codes=list(self.faults),
                 force_adc_raw=list(self.force_adc_raw),force_valid=list(self.force_valid),
                 modes_last_readback=list(self.modes),feedback_rx_ns=list(self.rx_ns),
                 attitude=cmd['attitude'],cycle_ms=(time.monotonic_ns()-now)/1e6)
+            if self.config.get('realtime_diagnostics'):
+                age={name:(now-cmd['attitude']['imu'].get(name+'_timing',{}).get('latest_rx_ns',cmd['attitude']['imu']['sample_ns']))/1e6 for name in ('base','platform')}
+                self.records.submit('child_perf_cycles.jsonl',dict(cycle_start_ns=now,cycle_end_ns=time.monotonic_ns(),child_receive_ns=cmd.get('receive_ns'),reference_publish_ns=cmd['publish_ns'],imu_source_stamp={name:cmd['attitude']['imu'].get(name+'_timing',{}).get('latest_rx_ns',cmd['attitude']['imu']['sample_ns']) for name in ('base','platform')},imu_age_ms=age,latest_imu_age_ms={name:(now-latest_imu.get(name+'_timing',{}).get('latest_rx_ns',latest_imu['sample_ns']))/1e6 for name in ('base','platform')},callback_duration_ms=(time.monotonic_ns()-now)/1e6,process_cpu_time_ns=time.process_time_ns(),process_cpu_duration_ns=time.process_time_ns()-perf_cpu_start,queue_depth=self.records.queue.qsize(),ipc_queue_depth=None,ipc_backlog=hold_for_ipc_backlog,missed_deadline_count=self.health.get('perf_missed_deadline_count',0),uart_cycle_sequence=self.normal_cycles-1,tx_start_ns=row['tx_start_ns'],tx_end_ns=row['tx_end_ns']))
+                if time.monotonic_ns()-now>20_000_000:self.health['perf_missed_deadline_count']=self.health.get('perf_missed_deadline_count',0)+1
             self.last_complete=row;self.input_cycle_seq=self.normal_cycles-1;self.cycle_seq+=1
             self.health.update(cycles=self.normal_cycles,motion_writes=self.normal_cycles*6)
             self.health['max_wake_lateness_ns']=max(self.health['max_wake_lateness_ns'],max(0,now-expected_ns))
@@ -256,6 +309,7 @@ class JointPositionServoCore(ServoCore):
             self.snapshot=dict(fault_timestamp_ns=time.monotonic_ns(),error=f'{type(exc).__name__}: {exc}',
                 reference=self._reference_state(cmd),
                 pending_cycle=self.pending,last_complete_frame=self.last_complete,
+                uart_receive=getattr(self.bus,'last_force_feedback_batch',None),
                 attitude=cmd.get('attitude') if cmd else None,
                 target_request=cmd.get('target_request') if cmd else None,
                 latest_feedback=dict(actual_positions_steps=list(self.positions),feedback_rx_ns=list(self.rx_ns),
