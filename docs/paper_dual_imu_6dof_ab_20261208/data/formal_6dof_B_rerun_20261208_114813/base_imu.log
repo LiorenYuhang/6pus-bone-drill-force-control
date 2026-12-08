@@ -1,0 +1,3 @@
+[INFO] [1796701694.845271855] [pus6.imu_base.h30_imu]: H30 driver configured for /dev/serial/by-id/usb-1a86_USB_Single_Serial_5B32028000-if00 at 460800 baud
+[INFO] [1796701694.847626041] [pus6.imu_base.h30_imu]: Opened H30 serial port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5B32028000-if00
+[INFO] [1796701753.471546908] [rclcpp]: signal_handler(SIGINT/SIGTERM)

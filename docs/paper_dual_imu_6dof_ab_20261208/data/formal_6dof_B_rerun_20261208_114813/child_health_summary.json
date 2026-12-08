@@ -1,0 +1,14 @@
+{
+  "cycles": 2851,
+  "motion_writes": 17106,
+  "tx_timeouts": 0,
+  "fault_cycles": 0,
+  "max_serial_write_ns": 406786,
+  "max_rx_drain_ns": 4033690,
+  "max_wake_lateness_ns": 426759,
+  "wake_watchlist_count": 0,
+  "telemetry_mode": "production",
+  "retained_cycles": 300,
+  "retained_write_records": 0,
+  "closed": true
+}

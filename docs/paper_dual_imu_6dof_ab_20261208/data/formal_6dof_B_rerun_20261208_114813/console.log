@@ -1,0 +1,21 @@
+RESULT_DIRECTORY: /home/lyapunov/6pus_bone_drill_force_control_state_estimation/results/dual_imu_6pus_state_estimation/formal_6dof_B_rerun_20261208_114813
+[INFO] [1796701695.381351841] [pus6_feedback_bridge_node]: Feedback Bridge observed child ready pid=179142
+[INFO] [1796701695.401167547] [pus6_feedback_bridge_node]: Feedback Bridge observed servo_start ns=80043344482686
+EXPERIMENT: axes=roll,pitch,yaw duration=60s
+INITIAL_POSITIONS_STEPS: [997, 993, 1003, 1000, 1005, 995]
+PHASE: initial_hold
+MODE3_CONFIRMED: six axes
+[initial_hold 0.0s] targetRPYdeg=[-0.155, -0.181, 1.178] FKdeg=None max|e|=1.00steps Imax=0mA
+PHASE: stabilize
+[stabilize 4.0s] targetRPYdeg=[-0.183, -0.172, 1.154] FKdeg=[-0.169, -0.14, 1.178] max|e|=1.74steps Imax=20mA
+[stabilize 9.0s] targetRPYdeg=[6.518, 0.682, 0.77] FKdeg=[5.593, 1.521, -0.481] max|e|=32.41steps Imax=139mA
+[stabilize 14.0s] targetRPYdeg=[0.29, -6.418, -1.27] FKdeg=[0.123, -9.58, -0.15] max|e|=72.63steps Imax=420mA
+[stabilize 19.0s] targetRPYdeg=[-0.094, 0.156, -0.66] FKdeg=[0.055, -0.949, 0.346] max|e|=27.23steps Imax=23mA
+[stabilize 24.1s] targetRPYdeg=[-0.225, 2.21, 8.896] FKdeg=[-0.002, 3.14, 14.633] max|e|=26.31steps Imax=109mA
+[stabilize 29.1s] targetRPYdeg=[-0.127, -0.178, 2.499] FKdeg=[-0.064, -0.059, 2.564] max|e|=2.63steps Imax=21mA
+[stabilize 34.1s] targetRPYdeg=[-0.148, -0.177, 2.533] FKdeg=[-0.102, -0.085, 2.217] max|e|=1.75steps Imax=27mA
+[stabilize 39.1s] targetRPYdeg=[-0.146, -0.155, 2.456] FKdeg=[-0.184, -0.163, 2.564] max|e|=1.53steps Imax=25mA
+[stabilize 44.1s] targetRPYdeg=[-0.157, -0.13, 2.508] FKdeg=[-0.188, -0.13, 2.494] max|e|=0.92steps Imax=38mA
+[stabilize 49.1s] targetRPYdeg=[-0.166, -0.122, 2.46] FKdeg=[-0.18, -0.178, 2.702] max|e|=2.18steps Imax=0mA
+[stabilize 54.1s] targetRPYdeg=[-0.154, -0.116, 2.476] FKdeg=[-0.218, -0.147, 2.564] max|e|=2.42steps Imax=41mA
+OUTCOME: motion_complete ERROR: none MODE0: True hardware_write_count: 17118

@@ -1,0 +1,517 @@
+{
+  "config": {
+    "epoch": 1796701694,
+    "hardware_mode": "active",
+    "port": "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0",
+    "baudrate": 921600,
+    "output_dir": "/home/lyapunov/6pus_bone_drill_force_control_state_estimation/results/dual_imu_6pus_state_estimation/formal_6dof_B_rerun_20261208_114813",
+    "report_filename": "dual_imu_m_6dof_report.json",
+    "execute": true,
+    "dry_run": false,
+    "hardware_write_enabled": true,
+    "is_hardware_qualified": true,
+    "control_mode": "force",
+    "maintenance_only": true,
+    "force_fault_recovery": "position_reanchor",
+    "max_force_handover_displacement_steps": 6,
+    "mock_initial_positions": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "realtime_diagnostics": true,
+    "compact_reference_diagnostics": true,
+    "fixed_parent_cadence": true,
+    "finish_after_stabilize": true,
+    "joint_position_pid": true,
+    "production": true,
+    "feedback_bridge": true,
+    "enable_coordinated_handshake": true,
+    "telemetry_mode": "production",
+    "telemetry_capacity_cycles": 4096,
+    "max_servo_duration_s": 0.0,
+    "max_rate_g_s": null,
+    "max_current_ma": 1500,
+    "min_force_n": [
+      -50.0,
+      -50.0,
+      -50.0,
+      -50.0,
+      -50.0,
+      -50.0
+    ],
+    "max_force_n": [
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0
+    ],
+    "imu_age_limits_s": {
+      "base": 0.1,
+      "platform": 0.1
+    },
+    "motion_settings": {
+      "rise_m": 0.01,
+      "move_seconds": 100.0,
+      "hold_seconds": 3.0,
+      "settle_timeout_s": 20.0,
+      "settle_seconds": 1.0,
+      "tolerance_steps": 2.0,
+      "z_tolerance_m": 0.0001,
+      "velocity_tolerance_m_s": 5e-05,
+      "tracking_error_m": 0.0025,
+      "envelope_margin_steps": 100.0,
+      "max_current_ma": 1500
+    }
+  },
+  "plan": {
+    "trajectory": "dual_imu_m_6dof_task_space_force",
+    "initial_pose_m_rad": [
+      5.767788325108454e-05,
+      3.327112042393866e-05,
+      0.1325803107226141,
+      -0.002708901711578594,
+      -0.003152774860040577,
+      0.02055896035442803
+    ],
+    "initial_steps": [
+      997.0,
+      992.9999999999999,
+      1003.0,
+      1000.0,
+      1005.0,
+      995.0
+    ],
+    "axes": [
+      "roll",
+      "pitch",
+      "yaw"
+    ],
+    "phase_schedule": [
+      [
+        "initial_hold",
+        1.0
+      ],
+      [
+        "stabilize",
+        60.0
+      ],
+      [
+        "final_hold",
+        null
+      ]
+    ],
+    "settings": {
+      "rise_m": 0.01,
+      "move_seconds": 100.0,
+      "hold_seconds": 3.0,
+      "settle_timeout_s": 20.0,
+      "settle_seconds": 1.0,
+      "tolerance_steps": 2.0,
+      "z_tolerance_m": 0.0001,
+      "velocity_tolerance_m_s": 5e-05,
+      "tracking_error_m": 0.0025,
+      "envelope_margin_steps": 100.0,
+      "max_current_ma": 1500
+    },
+    "mechanical_min_steps": [
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0
+    ],
+    "mechanical_max_steps": [
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0
+    ],
+    "envelope_min_steps": [
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0
+    ],
+    "envelope_max_steps": [
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0
+    ],
+    "target_min_steps": [
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0
+    ],
+    "target_max_steps": [
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0
+    ],
+    "shared_current_limit_ma": 1500,
+    "pid_overrides": {
+      "joint_kd_n_s_m": [
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0
+      ],
+      "joint_continuous_velocity": true,
+      "joint_integrate_while_moving": true,
+      "joint_integral_from_measured_error": true,
+      "joint_velocity_window_s": 0.08,
+      "joint_derivative_filter_tau_s": 0.04,
+      "joint_integral_limit_n": null,
+      "joint_increment_limit_n": null,
+      "joint_max_tracking_error_m": null
+    },
+    "actual_stop_reserve_steps": 0.0,
+    "target_overshoot_margin_steps": 0.0,
+    "legacy_initial_envelope_margin_ignored": true,
+    "attitude_parameters": {
+      "ladrc_b0_roll": 20.0,
+      "ladrc_omega_c_roll": 0.8,
+      "ladrc_omega_o_roll": 2.5,
+      "ladrc_max_residual_roll_deg": 0.5,
+      "ladrc_b0_pitch": 10.0,
+      "ladrc_omega_c_pitch": 1.0,
+      "ladrc_omega_o_pitch": 4.0,
+      "ladrc_max_residual_pitch_deg": 0.5,
+      "ladrc_b0_yaw": 6.0,
+      "ladrc_omega_c_yaw": 0.25,
+      "ladrc_omega_o_yaw": 1.2,
+      "ladrc_max_residual_yaw_deg": 0.5,
+      "kp_roll": 0.05,
+      "kp_pitch": 0.05,
+      "kp_yaw": 0.025,
+      "ki_roll": 0.0,
+      "ki_pitch": 0.0,
+      "ki_yaw": 0.0,
+      "kd_roll": 0.0,
+      "kd_pitch": 0.0015,
+      "kd_yaw": 0.0015,
+      "derivative_enabled": true,
+      "derivative_lpf_cutoff_hz": 5.0,
+      "max_residual_roll_deg": 0.5,
+      "max_residual_pitch_deg": 0.5,
+      "max_residual_yaw_deg": 0.5,
+      "max_integral_roll_deg_s": 2.0,
+      "max_integral_pitch_deg_s": 2.0,
+      "max_integral_yaw_deg_s": 4.0,
+      "control_rate_hz": 50.0,
+      "min_dt_s": 0.001,
+      "max_dt_s": 0.1,
+      "max_platform_imu_age_s": 0.1,
+      "max_base_imu_age_s": 0.1
+    },
+    "imu_reference": {
+      "pose_m_rad": [
+        5.767788325108454e-05,
+        3.327112042393866e-05,
+        0.1325803107226141,
+        -0.002708901711578594,
+        -0.003152774860040577,
+        0.02055896035442803
+      ],
+      "sample": {
+        "sample_ns": 80043347340881,
+        "now_ns": 80043354576751,
+        "time_basis": "host_monotonic_orientation_receipt",
+        "base_q_xyzw": [
+          0.023491602525939348,
+          0.0019350641666211923,
+          -0.8461496950105808,
+          0.532423791514744
+        ],
+        "base_timing": {
+          "latest_rx_ns": 80043353604473,
+          "latest_header_ns": 1796701695405341530,
+          "bracket_rx_ns": [
+            80043343905620,
+            80043353604473
+          ],
+          "bracket_header_ns": [
+            1796701695399351516,
+            1796701695405341530
+          ],
+          "interpolation_alpha": 0.354192500907066,
+          "latest_age_s": 0.000972278
+        },
+        "platform_q_xyzw": [
+          0.002406000847901314,
+          0.00035000012334391526,
+          -0.6974192457782573,
+          0.7166592525586483
+        ],
+        "platform_timing": {
+          "latest_rx_ns": 80043347340881,
+          "latest_header_ns": 1796701695403095516,
+          "bracket_rx_ns": [
+            80043343527936,
+            80043347340881
+          ],
+          "bracket_header_ns": [
+            1796701695399124447,
+            1796701695403095516
+          ],
+          "interpolation_alpha": 1.0,
+          "latest_age_s": 0.00723587
+        }
+      }
+    },
+    "initial_hold_policy": "fixed_1s_after_confirmed_mode3_and_valid_imu",
+    "pid_phase_handover": "carry_integral_and_velocity_state_without_reset",
+    "imu_source": "ROS_DUAL_IMU_M",
+    "prior_input_semantics": "previous dispatched angular residual; not measured force or achieved pose",
+    "position_reference_mode": "direct_latest_bounded_ik",
+    "joint_max_reference_speed_m_s": null,
+    "normal_force_max_rate_g_s": null,
+    "exceptional_recovery_rate_g_s": [
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0
+    ],
+    "normal_pid_slew_delay_compensation": false,
+    "target_constraint": "project_to_stroke_along_so3_geodesic_and_linear_position",
+    "translation_reference": "6dof_task_space_p_bp_and_velocity_damping",
+    "final_hold_reference": "last dispatched target attitude",
+    "estimator": "M_qualified_motion",
+    "task_space_gains": {
+      "position_ff": 0.0,
+      "position_p": 0.25,
+      "rotation_p": 0.18,
+      "linear_d_s": 0.055,
+      "angular_d_s": 0.055,
+      "rate_cutoff_hz": 6.0
+    },
+    "task_dt_s": 0.02,
+    "fallback_to_native_attitude": true
+  },
+  "geometry": {
+    "path": "/home/lyapunov/6pus_bone_drill_force_control_state_estimation/bone_ws/src/pus6_kinematics/config/6pus_geometry.yaml",
+    "schema_version": 1,
+    "model_id": "6pus_preassembly_software_reference",
+    "status": "pending_final_assembly_confirmation",
+    "base_radius_m": 0.04,
+    "platform_radius_m": 0.0275,
+    "strut_length_m": 0.084,
+    "lambda_rad": 0.5235987755982988,
+    "mu_rad": 1.0471975511965976,
+    "nominal_height_m": 0.13261226796206452,
+    "base_anchors_m": [
+      [
+        -0.010352761804,
+        0.038637033052,
+        0.0
+      ],
+      [
+        -0.038637033052,
+        -0.010352761804,
+        0.0
+      ],
+      [
+        -0.028284271247,
+        -0.028284271247,
+        0.0
+      ],
+      [
+        0.028284271247,
+        -0.028284271247,
+        0.0
+      ],
+      [
+        0.038637033052,
+        -0.010352761804,
+        0.0
+      ],
+      [
+        0.010352761804,
+        0.038637033052,
+        0.0
+      ]
+    ],
+    "platform_anchors_body_m": [
+      [
+        -0.01375,
+        0.023815698604,
+        0.0
+      ],
+      [
+        -0.0275,
+        0.0,
+        0.0
+      ],
+      [
+        -0.01375,
+        -0.023815698604,
+        0.0
+      ],
+      [
+        0.01375,
+        -0.023815698604,
+        0.0
+      ],
+      [
+        0.0275,
+        0.0,
+        0.0
+      ],
+      [
+        0.01375,
+        0.023815698604,
+        0.0
+      ]
+    ],
+    "steps_per_meter": 40000.0,
+    "meters_per_step": 2.5e-05,
+    "storage_park_raw_steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "operating_home_raw_steps": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "operating_home_stroke_m": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05
+    ],
+    "stroke_min_m": 0.025,
+    "stroke_max_m": 0.075,
+    "absolute_raw_min_steps": 0,
+    "absolute_raw_max_steps": 2000,
+    "software_command_min_steps": 0,
+    "software_command_max_steps": 1800,
+    "normal_motion_min_steps": 200,
+    "normal_motion_max_steps": 1800,
+    "workspace_height_min_m": 0.05,
+    "workspace_height_max_m": 0.3,
+    "imu": {
+      "status": "reserved_pending_final_installation",
+      "base_to_imu_rotation_matrix": null,
+      "base_to_imu_translation_m": null,
+      "platform_to_imu_rotation_matrix": null,
+      "platform_to_imu_translation_m": null,
+      "base_platform_lever_arm_m": null,
+      "confirmation": "pending_final_dual_imu_extrinsic_and_lever_arm_calibration"
+    },
+    "confirmation": {
+      "base_anchors": "pending_final_assembly_measurement",
+      "platform_anchors": "pending_final_assembly_measurement",
+      "strut_length": "pending_final_assembly_measurement",
+      "mounting_angles": "pending_final_assembly_measurement"
+    }
+  },
+  "effective_pid": {
+    "joint_kp_n_m": [
+      8000.0,
+      8000.0,
+      8000.0,
+      8000.0,
+      8000.0,
+      8000.0
+    ],
+    "joint_ki_n_m_s": [
+      6000.0,
+      6000.0,
+      6000.0,
+      6000.0,
+      6000.0,
+      6000.0
+    ],
+    "joint_kd_n_s_m": [
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0
+    ],
+    "joint_integral_limit_n": null,
+    "joint_increment_limit_n": null,
+    "joint_min_position_m": [
+      0.030000000000000002,
+      0.030000000000000002,
+      0.030000000000000002,
+      0.030000000000000002,
+      0.030000000000000002,
+      0.030000000000000002
+    ],
+    "joint_max_position_m": [
+      0.07,
+      0.07,
+      0.07,
+      0.07,
+      0.07,
+      0.07
+    ],
+    "joint_max_reference_speed_m_s": null,
+    "joint_derivative_filter_tau_s": 0.04,
+    "joint_position_deadband_m": 2.5e-05,
+    "joint_use_latest_feedback": true,
+    "joint_active_braking": true,
+    "joint_continuous_velocity": true,
+    "joint_integrate_while_moving": true,
+    "joint_integral_from_measured_error": true,
+    "joint_velocity_window_s": 0.08,
+    "joint_velocity_noise_span_m": 3.75e-05,
+    "joint_prediction_horizon_s": 0.02,
+    "joint_brake_horizon_cap_s": 0.1,
+    "joint_brake_rate_g_s": [
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0
+    ],
+    "joint_max_tracking_error_m": null
+  },
+  "output_policy": {
+    "pid_integral_limit_n": null,
+    "pid_increment_limit_n": null,
+    "tracking_error_exit_m": null,
+    "absolute_target_force_limit_n": 50.0,
+    "force_boundary_source": "LAF50-024D catalog maximum push/pull force; host enforced",
+    "firmware_50n_force_clamp_verified": false,
+    "normal_reference_speed_limit_m_s": null,
+    "normal_force_rate_limit_g_s": null,
+    "exceptional_recovery_rate_g_s": 5000.0
+  }
+}

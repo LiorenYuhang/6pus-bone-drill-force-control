@@ -1,0 +1,23 @@
+{"event": "uart_initialization", "start_ns": 80043087869393, "end_ns": 80043089045260, "ns": 80043089045260}
+{"event": "initial_six_axis_feedback", "start_ns": 80043092979595, "end_ns": 80043159738886, "rx_ns": [80043096100407, 80043098985065, 80043101827086, 80043104693679, 80043107792924, 80043110656450]}
+{"event": "child_initialization_complete", "ns": 80043305895089, "rx_ns": [80043162463918, 80043165186219, 80043168092373, 80043170904805, 80043173742198, 80043176632320], "positions": [998, 993, 1003, 1000, 1005, 995]}
+{"event": "first_waiting_reference_poll", "start_ns": 80043344784983, "end_ns": 80043361812342, "rx_ns": [80043347619521, 80043350381822, 80043353133241, 80043355858197, 80043358957520, 80043361672556]}
+{"event": "first_reference_received", "ns": 80043364659727, "publish_ns": 80043357826106, "receive_ns": 80043362083348, "rx_ns": [80043347619521, 80043350381822, 80043353133241, 80043355858197, 80043358957520, 80043361672556]}
+{"event": "mode3_axis_switch_begin", "motor_id": 1, "ns": 80043380386835}
+{"event": "mode3_axis_write_acknowledged", "motor_id": 1, "ns": 80043383358123}
+{"event": "mode3_axis_readback_confirmed", "motor_id": 1, "ns": 80043388483986}
+{"event": "mode3_axis_switch_begin", "motor_id": 2, "ns": 80043405813888}
+{"event": "mode3_axis_write_acknowledged", "motor_id": 2, "ns": 80043409146018}
+{"event": "mode3_axis_readback_confirmed", "motor_id": 2, "ns": 80043414713048}
+{"event": "mode3_axis_switch_begin", "motor_id": 3, "ns": 80043432168004}
+{"event": "mode3_axis_write_acknowledged", "motor_id": 3, "ns": 80043435073546}
+{"event": "mode3_axis_readback_confirmed", "motor_id": 3, "ns": 80043440453939}
+{"event": "mode3_axis_switch_begin", "motor_id": 4, "ns": 80043457229577}
+{"event": "mode3_axis_write_acknowledged", "motor_id": 4, "ns": 80043460385801}
+{"event": "mode3_axis_readback_confirmed", "motor_id": 4, "ns": 80043465749590}
+{"event": "mode3_axis_switch_begin", "motor_id": 5, "ns": 80043482638067}
+{"event": "mode3_axis_write_acknowledged", "motor_id": 5, "ns": 80043485591041}
+{"event": "mode3_axis_readback_confirmed", "motor_id": 5, "ns": 80043490856874}
+{"event": "mode3_axis_switch_begin", "motor_id": 6, "ns": 80043507737410}
+{"event": "mode3_axis_write_acknowledged", "motor_id": 6, "ns": 80043510582400}
+{"event": "mode3_axis_readback_confirmed", "motor_id": 6, "ns": 80043515901074}

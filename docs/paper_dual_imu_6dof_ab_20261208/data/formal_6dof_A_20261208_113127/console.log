@@ -1,0 +1,28 @@
+RESULT_DIRECTORY: /home/lyapunov/6pus_bone_drill_force_control_state_estimation/results/dual_imu_6pus_state_estimation/formal_6dof_A_20261208_113127
+[INFO] [1796700692.011304735] [pus6_feedback_bridge_node]: Feedback Bridge observed child ready pid=175914
+[INFO] [1796700692.046556547] [pus6_feedback_bridge_node]: Feedback Bridge observed servo_start ns=79039504542106
+EXPERIMENT: axes=roll,pitch,yaw duration=60s
+INITIAL_POSITIONS_STEPS: [997, 998, 993, 1000, 998, 1003]
+PHASE: initial_hold
+MODE3_CONFIRMED: six axes
+[initial_hold 0.0s] targetRPYdeg=[0.097, -0.096, -0.901] FKdeg=None max|e|=1.00steps Imax=0mA
+PHASE: stabilize
+[stabilize 4.0s] targetRPYdeg=[0.043, -0.109, -0.914] FKdeg=[0.047, -0.111, -0.762] max|e|=2.26steps Imax=30mA
+[stabilize 9.0s] targetRPYdeg=[1.401, -0.267, -0.126] FKdeg=[0.939, 0.147, -1.246] max|e|=12.20steps Imax=21mA
+[stabilize 14.0s] targetRPYdeg=[-0.29, -9.824, -0.999] FKdeg=[-0.97, -14.154, -2.129] max|e|=77.58steps Imax=162mA
+[stabilize 19.0s] targetRPYdeg=[-0.067, 0.232, -1.456] FKdeg=[0.291, -1.226, -0.973] max|e|=29.74steps Imax=25mA
+[stabilize 24.1s] targetRPYdeg=[-0.498, -0.12, 4.235] FKdeg=[-0.89, -0.403, 6.592] max|e|=10.68steps Imax=68mA
+[stabilize 29.1s] targetRPYdeg=[0.044, -0.005, 1.644] FKdeg=[-0.003, -0.031, 1.732] max|e|=1.79steps Imax=38mA
+[stabilize 34.1s] targetRPYdeg=[0.013, -0.045, 1.688] FKdeg=[0.006, 0.029, 1.801] max|e|=2.08steps Imax=42mA
+[stabilize 39.1s] targetRPYdeg=[-0.043, -0.028, 1.765] FKdeg=[0.091, -0.041, 1.801] max|e|=1.73steps Imax=9mA
+[stabilize 44.1s] targetRPYdeg=[-0.04, -0.05, 1.779] FKdeg=[-0.124, -0.154, 1.247] max|e|=4.96steps Imax=40mA
+[stabilize 49.1s] targetRPYdeg=[-0.034, -0.049, 1.813] FKdeg=[-0.063, -0.02, 1.871] max|e|=2.06steps Imax=18mA
+[stabilize 54.1s] targetRPYdeg=[-0.064, -0.075, 1.85] FKdeg=[-0.077, 0.032, 2.009] max|e|=2.74steps Imax=0mA
+[stabilize 59.1s] targetRPYdeg=[-0.095, -0.047, 1.847] FKdeg=[-0.06, -0.081, 2.009] max|e|=2.27steps Imax=28mA
+PHASE: final_hold
+[final_hold 4.1s] targetRPYdeg=[-0.084, -0.064, 1.862] FKdeg=[-0.007, -0.067, 1.871] max|e|=2.78steps Imax=18mA
+[final_hold 9.1s] targetRPYdeg=[-0.084, -0.064, 1.862] FKdeg=[-0.102, -0.062, 1.94] max|e|=1.86steps Imax=0mA
+[final_hold 14.1s] targetRPYdeg=[-0.084, -0.064, 1.862] FKdeg=[-0.021, -0.027, 1.663] max|e|=1.14steps Imax=26mA
+[final_hold 19.1s] targetRPYdeg=[-0.084, -0.064, 1.862] FKdeg=[-0.06, -0.069, 1.94] max|e|=0.86steps Imax=0mA
+OUTCOME: fault ERROR: RuntimeError: final_hold did not settle/hold within timeout MODE0: True hardware_write_count: 24330
+[ros2run]: Process exited with failure 2

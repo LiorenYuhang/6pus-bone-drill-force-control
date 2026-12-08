@@ -1,0 +1,3 @@
+{"event": "parent_handshake_complete", "start_ns": 80042905041527, "ns": 80043348089502, "child_ready_ns": 80043305900442, "servo_start_ns": 80043344482686}
+{"event": "trajectory_plan_prepared", "start_ns": 80043348101762, "ns": 80043356271342}
+{"event": "first_reference_published", "ns": 80043357826106, "send_done_ns": 80043358246800}

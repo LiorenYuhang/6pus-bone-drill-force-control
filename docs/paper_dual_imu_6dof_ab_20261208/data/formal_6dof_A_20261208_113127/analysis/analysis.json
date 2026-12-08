@@ -1,0 +1,448 @@
+{
+  "source": "REAL_HARDWARE",
+  "run_dir": "/home/lyapunov/6pus_bone_drill_force_control_state_estimation/results/dual_imu_6pus_state_estimation/formal_6dof_A_20261208_113127",
+  "outcome": "fault",
+  "error": "RuntimeError: final_hold did not settle/hold within timeout",
+  "fault_timestamp_ns": 79120805278217,
+  "hardware_write_count": 24330,
+  "analysis_hardware_write_count": 0,
+  "all_mode0_exit_confirmed": true,
+  "serial_closed": true,
+  "completed_active_samples": 3000,
+  "workspace_result": {
+    "target_checks": 4045,
+    "unreachable_targets": 0,
+    "full_target_motion_completed": false,
+    "stability_verdict": "NOT_EVALUATED_BY_RUNTIME"
+  },
+  "tracking_available": true,
+  "completed_control_samples": 4052,
+  "analysis_status": "ACTIVE_SAMPLES_AVAILABLE",
+  "full_unscaled_target_completed": false,
+  "stability_verdict": "NOT_ESTABLISHED",
+  "overshoot_definition": "signed residual peaks about the fixed world attitude reference; not step-response percent overshoot",
+  "fault_stage": "mode_and_force_readback",
+  "rejected_target_request": {
+    "ns": 79120776123239,
+    "phase": "final_hold",
+    "phase_elapsed_s": 19.994287714000002,
+    "requested_pose_m_rad": [
+      -5.765147826320618e-05,
+      -3.3209088811512574e-05,
+      0.13256479563929013,
+      -0.0014576662480878938,
+      -0.0011171801690532668,
+      0.032500578594799726
+    ],
+    "target_reachable": true,
+    "kinematic_reachable": true,
+    "saturated": false,
+    "ik_saturated": false,
+    "reason": "NONE",
+    "action": "direct_exact_ik",
+    "rotation_scale": 1.0,
+    "bounded_pose_m_rad": [
+      -5.765147826320618e-05,
+      -3.3209088811512574e-05,
+      0.13256479563929013,
+      -0.0014576662480878938,
+      -0.0011171801690532668,
+      0.032500578594799726
+    ],
+    "requested_positions_steps": [
+      1001.2161723610127,
+      992.2055789302456,
+      1003.1375965408142,
+      996.2052871083218,
+      1004.2163069548434,
+      993.2813053489406
+    ],
+    "bounded_positions_steps": [
+      1001.2161723610127,
+      992.2055789302456,
+      1003.1375965408142,
+      996.2052871083218,
+      1004.2163069548434,
+      993.2813053489406
+    ],
+    "lower_steps": [
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0
+    ],
+    "upper_steps": [
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0
+    ],
+    "mechanical_remaining_lower_steps": [
+      801.2161723610127,
+      792.2055789302456,
+      803.1375965408142,
+      796.2052871083218,
+      804.2163069548434,
+      793.2813053489406
+    ],
+    "mechanical_remaining_upper_steps": [
+      798.7838276389873,
+      807.7944210697544,
+      796.8624034591858,
+      803.7947128916782,
+      795.7836930451566,
+      806.7186946510594
+    ],
+    "target_remaining_lower_steps": [
+      801.2161723610127,
+      792.2055789302456,
+      803.1375965408142,
+      796.2052871083218,
+      804.2163069548434,
+      793.2813053489406
+    ],
+    "target_remaining_upper_steps": [
+      798.7838276389873,
+      807.7944210697544,
+      796.8624034591858,
+      803.7947128916782,
+      795.7836930451566,
+      806.7186946510594
+    ]
+  },
+  "fault_latest_feedback": {
+    "actual_positions_steps": [
+      1002,
+      993,
+      1004,
+      996,
+      1005,
+      994
+    ],
+    "feedback_rx_ns": [
+      79120801536074,
+      79120801536074,
+      79120801536074,
+      79120801536074,
+      79120804290913,
+      79120804290913
+    ],
+    "currents_ma": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "force_2c_g": [
+      -222,
+      249,
+      300,
+      594,
+      -889,
+      87
+    ],
+    "fault_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "protection_trigger": "final_hold did not settle/hold within timeout",
+  "terminal_position_steps": [
+    1002,
+    993,
+    1004,
+    996,
+    1005,
+    994
+  ],
+  "terminal_remaining_lower_steps": [
+    802.0,
+    793.0,
+    804.0,
+    796.0,
+    805.0,
+    794.0
+  ],
+  "terminal_remaining_upper_steps": [
+    798.0,
+    807.0,
+    796.0,
+    804.0,
+    795.0,
+    806.0
+  ],
+  "terminal_minus_captured_steps": [
+    5.0,
+    -4.999999999999886,
+    11.000000000000114,
+    -4.0,
+    7.000000000000114,
+    -9.0
+  ],
+  "fault_attempted_target_force_g": [
+    -202,
+    255,
+    319,
+    565,
+    -869,
+    90
+  ],
+  "protection_thresholds": {
+    "current_ma": 1500,
+    "tracking_error_m": null,
+    "mechanical_min_steps": [
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0
+    ],
+    "mechanical_max_steps": [
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0
+    ],
+    "actual_fault_min_steps": [
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0
+    ],
+    "actual_fault_max_steps": [
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0
+    ],
+    "target_min_steps": [
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0
+    ],
+    "target_max_steps": [
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0,
+      1800.0
+    ]
+  },
+  "active_elapsed_s": 59.979960798,
+  "base_min_deg": [
+    -13.679942612056463,
+    -12.650699682959315,
+    -24.527376661076815
+  ],
+  "base_max_deg": [
+    14.376748209593249,
+    13.170566738404286,
+    18.972043170286742
+  ],
+  "base_peak_abs_deg": [
+    14.376748209593249,
+    13.170566738404286,
+    24.527376661076815
+  ],
+  "base_max_so3_deg": 24.666730339748494,
+  "platform_relative_peak_abs_deg": [
+    4.192953502172014,
+    4.236446824731934,
+    10.828629298916743
+  ],
+  "world_error_max_abs_deg": [
+    4.209288312833236,
+    4.217789058102317,
+    10.818533043654146
+  ],
+  "world_error_rms_deg": [
+    0.7064916648709963,
+    0.7057523445121997,
+    1.660466160394737
+  ],
+  "world_error_so3_max_deg": 10.910626510598023,
+  "world_error_so3_rms_deg": 1.9376183097123898,
+  "transient_positive_peak_deg": [
+    3.074325659387453,
+    4.217789058102317,
+    9.675431627189647
+  ],
+  "transient_negative_peak_deg": [
+    -4.209288312833236,
+    -3.7030278559743914,
+    -10.818533043654146
+  ],
+  "transient_peak_time_s": [
+    10.579594669,
+    14.159610266000001,
+    23.439527727
+  ],
+  "actual_min_steps": [
+    729.0,
+    729.0,
+    774.0,
+    721.0,
+    746.0,
+    779.0
+  ],
+  "actual_max_steps": [
+    1283.0,
+    1264.0,
+    1229.0,
+    1281.0,
+    1274.0,
+    1221.0
+  ],
+  "target_min_steps": [
+    745.5638368366559,
+    750.0688376580624,
+    797.1645139171726,
+    745.6927282809941,
+    769.3058747795864,
+    794.2122402637394
+  ],
+  "target_max_steps": [
+    1259.6586116265687,
+    1233.644445968888,
+    1208.079389466098,
+    1259.7681328057279,
+    1254.6620489560842,
+    1203.8877770189113
+  ],
+  "actual_remaining_lower_steps": [
+    529.0,
+    529.0,
+    574.0,
+    521.0,
+    546.0,
+    579.0
+  ],
+  "actual_remaining_upper_steps": [
+    517.0,
+    536.0,
+    571.0,
+    519.0,
+    526.0,
+    579.0
+  ],
+  "target_remaining_lower_steps": [
+    545.5638368366559,
+    550.0688376580624,
+    597.1645139171726,
+    545.6927282809941,
+    569.3058747795864,
+    594.2122402637394
+  ],
+  "target_remaining_upper_steps": [
+    540.3413883734313,
+    566.355554031112,
+    591.9206105339019,
+    540.2318671942721,
+    545.3379510439158,
+    596.1122229810887
+  ],
+  "force_readback_mismatch_frames": 0,
+  "cycle_work_max_ms": 11.438114,
+  "ik_saturated_recorded_frames": 0,
+  "rejected_fault_target": false,
+  "pid_clipped_frames": 0,
+  "absolute_force_limited_frames": 0,
+  "max_current_ma": [
+    148,
+    356,
+    141,
+    117,
+    176,
+    127
+  ],
+  "fault_codes_seen": [
+    0
+  ],
+  "modes_seen": [
+    3
+  ],
+  "target_force_min_g": [
+    -1277,
+    -987,
+    -709,
+    -287,
+    -2270,
+    -1023
+  ],
+  "target_force_max_g": [
+    689,
+    1495,
+    1207,
+    1508,
+    -73,
+    871
+  ],
+  "feedback_force_min_g": [
+    -335,
+    4,
+    49,
+    458,
+    -1198,
+    -25
+  ],
+  "feedback_force_max_g": [
+    -109,
+    467,
+    333,
+    658,
+    -871,
+    109
+  ],
+  "tail_3s_world_error_rms_deg": [
+    0.08693355166723671,
+    0.07685025341529937,
+    0.11200898203004538
+  ],
+  "last_fk_pose_m_rad": [
+    5.8047208983223984e-05,
+    -0.00029907575030963874,
+    0.13254226285971615,
+    -0.0017077158374584507,
+    -0.0008592960875797456,
+    0.03264772357994336
+  ],
+  "captured_pose_m_rad": [
+    -5.765147826320618e-05,
+    -3.3209088811512574e-05,
+    0.13256479563929013,
+    0.001685326093823504,
+    -0.0016807582404895838,
+    -0.01571942257636245
+  ],
+  "fk_target_error_max_abs_deg": [
+    4.283251758011686,
+    4.202037120255427,
+    9.559614958036603
+  ],
+  "fk_target_error_rms_deg": [
+    0.6842843299122056,
+    0.6702589508784643,
+    1.5205192576353972
+  ]
+}

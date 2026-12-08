@@ -1,0 +1,450 @@
+{
+  "pid": 179142,
+  "cycles": 2851,
+  "fault": "normal_exit",
+  "closed": true,
+  "servo_start_ns": 80043344482686,
+  "force_shutdown_report": {
+    "reason": "normal_exit",
+    "axes": [
+      {
+        "motor_id": 1,
+        "final_mode": 0,
+        "anchor_steps": 1001,
+        "anchor_confirmed": true,
+        "observation_confirmed": true,
+        "initial_mode": 3,
+        "position_raw_u16": 1001,
+        "measured_position_steps": 1001,
+        "endpoint_exit_target_selected": false,
+        "target_position_steps": 1001,
+        "initial_anchor_confirmed": true,
+        "readonly_recheck_eligible": false,
+        "observations": [
+          {
+            "status_rx_monotonic_ns": 80100774921361,
+            "mode_rx_monotonic_ns": 80100777532173,
+            "position_steps": 1001,
+            "target_position_steps": 1001,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80100800662594,
+            "mode_rx_monotonic_ns": 80100803207139,
+            "position_steps": 1001,
+            "target_position_steps": 1001,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80100826294600,
+            "mode_rx_monotonic_ns": 80100829201640,
+            "position_steps": 1001,
+            "target_position_steps": 1001,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "motor_id": 2,
+        "final_mode": 0,
+        "anchor_steps": 991,
+        "anchor_confirmed": true,
+        "observation_confirmed": true,
+        "initial_mode": 3,
+        "position_raw_u16": 991,
+        "measured_position_steps": 991,
+        "endpoint_exit_target_selected": false,
+        "target_position_steps": 991,
+        "initial_anchor_confirmed": true,
+        "readonly_recheck_eligible": false,
+        "observations": [
+          {
+            "status_rx_monotonic_ns": 80100852149948,
+            "mode_rx_monotonic_ns": 80100854742984,
+            "position_steps": 991,
+            "target_position_steps": 991,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80100877641073,
+            "mode_rx_monotonic_ns": 80100880410034,
+            "position_steps": 991,
+            "target_position_steps": 991,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80100903421337,
+            "mode_rx_monotonic_ns": 80100906267447,
+            "position_steps": 991,
+            "target_position_steps": 991,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "motor_id": 3,
+        "final_mode": 0,
+        "anchor_steps": 1005,
+        "anchor_confirmed": true,
+        "observation_confirmed": true,
+        "initial_mode": 3,
+        "position_raw_u16": 1005,
+        "measured_position_steps": 1005,
+        "endpoint_exit_target_selected": false,
+        "target_position_steps": 1005,
+        "initial_anchor_confirmed": true,
+        "readonly_recheck_eligible": false,
+        "observations": [
+          {
+            "status_rx_monotonic_ns": 80100929120186,
+            "mode_rx_monotonic_ns": 80100931914467,
+            "position_steps": 1005,
+            "target_position_steps": 1005,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80100955021893,
+            "mode_rx_monotonic_ns": 80100957735374,
+            "position_steps": 1006,
+            "target_position_steps": 1005,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80100980821166,
+            "mode_rx_monotonic_ns": 80100983369206,
+            "position_steps": 1006,
+            "target_position_steps": 1005,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "motor_id": 4,
+        "final_mode": 0,
+        "anchor_steps": 997,
+        "anchor_confirmed": true,
+        "observation_confirmed": true,
+        "initial_mode": 3,
+        "position_raw_u16": 997,
+        "measured_position_steps": 997,
+        "endpoint_exit_target_selected": false,
+        "target_position_steps": 997,
+        "initial_anchor_confirmed": true,
+        "readonly_recheck_eligible": false,
+        "observations": [
+          {
+            "status_rx_monotonic_ns": 80101006235645,
+            "mode_rx_monotonic_ns": 80101008826896,
+            "position_steps": 997,
+            "target_position_steps": 997,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80101031992364,
+            "mode_rx_monotonic_ns": 80101034644599,
+            "position_steps": 997,
+            "target_position_steps": 997,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80101057454447,
+            "mode_rx_monotonic_ns": 80101060253481,
+            "position_steps": 997,
+            "target_position_steps": 997,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "motor_id": 5,
+        "final_mode": 0,
+        "anchor_steps": 1007,
+        "anchor_confirmed": true,
+        "observation_confirmed": true,
+        "initial_mode": 3,
+        "position_raw_u16": 1007,
+        "measured_position_steps": 1007,
+        "endpoint_exit_target_selected": false,
+        "target_position_steps": 1007,
+        "initial_anchor_confirmed": true,
+        "readonly_recheck_eligible": false,
+        "observations": [
+          {
+            "status_rx_monotonic_ns": 80101083363229,
+            "mode_rx_monotonic_ns": 80101085895044,
+            "position_steps": 1008,
+            "target_position_steps": 1007,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80101108714224,
+            "mode_rx_monotonic_ns": 80101111500012,
+            "position_steps": 1008,
+            "target_position_steps": 1007,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80101134407102,
+            "mode_rx_monotonic_ns": 80101137006126,
+            "position_steps": 1008,
+            "target_position_steps": 1007,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          }
+        ]
+      },
+      {
+        "motor_id": 6,
+        "final_mode": 0,
+        "anchor_steps": 992,
+        "anchor_confirmed": true,
+        "observation_confirmed": true,
+        "initial_mode": 3,
+        "position_raw_u16": 992,
+        "measured_position_steps": 992,
+        "endpoint_exit_target_selected": false,
+        "target_position_steps": 992,
+        "initial_anchor_confirmed": true,
+        "readonly_recheck_eligible": false,
+        "observations": [
+          {
+            "status_rx_monotonic_ns": 80101160045421,
+            "mode_rx_monotonic_ns": 80101162793410,
+            "position_steps": 992,
+            "target_position_steps": 992,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80101185956874,
+            "mode_rx_monotonic_ns": 80101188682990,
+            "position_steps": 992,
+            "target_position_steps": 992,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          },
+          {
+            "status_rx_monotonic_ns": 80101214207533,
+            "mode_rx_monotonic_ns": 80101217112796,
+            "position_steps": 992,
+            "target_position_steps": 992,
+            "current_ma": 0,
+            "fault_code": 0,
+            "mode": 0
+          }
+        ]
+      }
+    ],
+    "pause_requested": false,
+    "pause_acknowledged": false,
+    "position_hold_confirmed": true,
+    "independent_stop_required": false,
+    "hardware_stop_confirmed": true,
+    "status": "MODE0_ANCHORED_OBSERVED",
+    "source": "REAL_HARDWARE"
+  },
+  "handover_report": {
+    "status": "mode3_active",
+    "failed_axis": null,
+    "recovery_complete": false,
+    "axes": [
+      {
+        "motor_id": 1,
+        "initial_mode": 0,
+        "switch_attempted": true,
+        "confirmed_mode3": true,
+        "recovery_attempted": false,
+        "final_mode": 3,
+        "anchor_position": null,
+        "error": null,
+        "hold_force_g": -93,
+        "target_force_g_readback": -93
+      },
+      {
+        "motor_id": 2,
+        "initial_mode": 0,
+        "switch_attempted": true,
+        "confirmed_mode3": true,
+        "recovery_attempted": false,
+        "final_mode": 3,
+        "anchor_position": null,
+        "error": null,
+        "hold_force_g": 31,
+        "target_force_g_readback": 31
+      },
+      {
+        "motor_id": 3,
+        "initial_mode": 0,
+        "switch_attempted": true,
+        "confirmed_mode3": true,
+        "recovery_attempted": false,
+        "final_mode": 3,
+        "anchor_position": null,
+        "error": null,
+        "hold_force_g": 217,
+        "target_force_g_readback": 217
+      },
+      {
+        "motor_id": 4,
+        "initial_mode": 0,
+        "switch_attempted": true,
+        "confirmed_mode3": true,
+        "recovery_attempted": false,
+        "final_mode": 3,
+        "anchor_position": null,
+        "error": null,
+        "hold_force_g": 626,
+        "target_force_g_readback": 626
+      },
+      {
+        "motor_id": 5,
+        "initial_mode": 0,
+        "switch_attempted": true,
+        "confirmed_mode3": true,
+        "recovery_attempted": false,
+        "final_mode": 3,
+        "anchor_position": null,
+        "error": null,
+        "hold_force_g": -1016,
+        "target_force_g_readback": -1016
+      },
+      {
+        "motor_id": 6,
+        "initial_mode": 0,
+        "switch_attempted": true,
+        "confirmed_mode3": true,
+        "recovery_attempted": false,
+        "final_mode": 3,
+        "anchor_position": null,
+        "error": null,
+        "hold_force_g": 46,
+        "target_force_g_readback": 46
+      }
+    ]
+  },
+  "force_handover_snapshot": {
+    "source": "HARDWARE",
+    "axes": [
+      {
+        "motor_id": 1,
+        "mode": 0,
+        "force_raw_u16": 65443,
+        "force_g_raw": -93,
+        "force_rx_ns": 80043263097278,
+        "position_raw_u16": 998,
+        "position_steps": 998,
+        "position_rx_ns": 80043265539697
+      },
+      {
+        "motor_id": 2,
+        "mode": 0,
+        "force_raw_u16": 31,
+        "force_g_raw": 31,
+        "force_rx_ns": 80043270689948,
+        "position_raw_u16": 993,
+        "position_steps": 993,
+        "position_rx_ns": 80043273398728
+      },
+      {
+        "motor_id": 3,
+        "mode": 0,
+        "force_raw_u16": 217,
+        "force_g_raw": 217,
+        "force_rx_ns": 80043278682666,
+        "position_raw_u16": 1003,
+        "position_steps": 1003,
+        "position_rx_ns": 80043281211354
+      },
+      {
+        "motor_id": 4,
+        "mode": 0,
+        "force_raw_u16": 626,
+        "force_g_raw": 626,
+        "force_rx_ns": 80043286585175,
+        "position_raw_u16": 1000,
+        "position_steps": 1000,
+        "position_rx_ns": 80043289525317
+      },
+      {
+        "motor_id": 5,
+        "mode": 0,
+        "force_raw_u16": 64520,
+        "force_g_raw": -1016,
+        "force_rx_ns": 80043294925236,
+        "position_raw_u16": 1005,
+        "position_steps": 1005,
+        "position_rx_ns": 80043297531020
+      },
+      {
+        "motor_id": 6,
+        "mode": 0,
+        "force_raw_u16": 46,
+        "force_g_raw": 46,
+        "force_rx_ns": 80043303114335,
+        "position_raw_u16": 995,
+        "position_steps": 995,
+        "position_rx_ns": 80043305841952
+      }
+    ],
+    "baseline_g": [
+      -93,
+      31,
+      217,
+      626,
+      -1016,
+      46
+    ],
+    "holding_forces_g": [
+      -93,
+      31,
+      217,
+      626,
+      -1016,
+      46
+    ],
+    "relative_forces_g": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "software_baseline_subtracted": true
+  },
+  "hardware_tare": null,
+  "motion_stop_ns": 80100625640549,
+  "hardware_write_count": null,
+  "pause_success": false
+}

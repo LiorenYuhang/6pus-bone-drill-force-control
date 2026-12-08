@@ -1,0 +1,3 @@
+{"event": "startup_handshake_complete", "ns": 79039507586179, "child_ready_ns": 79039430609815, "bridge_ready_ns": 79039455647807, "servo_start_ns": 79039504542106}
+{"event": "bridge_joined", "ns": 79121626362368, "bridge_returncode": 0}
+{"event": "child_joined", "ns": 79121635507354, "child_returncode": 0}

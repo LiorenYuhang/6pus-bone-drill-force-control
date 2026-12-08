@@ -1,0 +1,4 @@
+{"event": "bridge_started", "ns": 79039455480042, "pid": 175915}
+{"event": "bridge_ready", "ns": 79039455647807, "pid": 175915}
+{"event": "bridge_observed_servo_start", "ns": 79039504700186, "servo_start_ns": 79039504542106}
+{"event": "bridge_stopped", "ns": 79121424118318, "total_received": 4052, "drop_count": 0, "max_ipc_age_ms": 1.051579, "max_feedback_gap_ms": 24.155056, "ipc_watchlist_count": 0, "gap_watchlist_count": 0, "exit_reason": "child_feedback_eof", "health_ok": false, "pid": 175915}
