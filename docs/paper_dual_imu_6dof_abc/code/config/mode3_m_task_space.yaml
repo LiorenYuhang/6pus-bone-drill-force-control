@@ -1,0 +1,15 @@
+# Tuned 6-DoF task-space pose + velocity damping gains (frozen from dev selection)
+# and M estimator calibration/geometry references.
+task_space:
+  position_ff: 0.0
+  position_p: 0.25
+  rotation_p: 0.18
+  linear_d_s: 0.055
+  angular_d_s: 0.055
+  rate_cutoff_hz: 6.0
+  control_dt_s: 0.02
+  fallback_to_native_attitude: true
+
+estimator:
+  kinematic_model: bone_ws/src/pus6_kinematics/config/6pus_geometry.yaml
+  calibration: results/dual_imu_6pus_state_estimation/extrinsic_calibration/dual_imu_extrinsics_20261128_01.json

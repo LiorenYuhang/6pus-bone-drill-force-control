@@ -1,0 +1,247 @@
+{
+  "A": {
+    "dataset": "paper_exp_A_native_force_20261208",
+    "trajectory": "dual_imu_so3_ladrc_attitude",
+    "outcome": "fault",
+    "mode3_confirmed": true,
+    "mode0_exit_confirmed": true,
+    "total_frames": 4052,
+    "dist_duration_s": 24.52884684,
+    "rec_window_s": 30.0,
+    "seq_gaps": 0,
+    "wake_p95_ms": 0.24741914999999998,
+    "cycle_p95_ms": 9.61769985,
+    "fault_nonzero": 0,
+    "max_current_ma": 356,
+    "min_stroke_margin_mm": 12.925,
+    "peak_force_n": 22.2610955,
+    "inc_force_rms_n": 2.7053071602778864,
+    "force_limited_frames": 0,
+    "base_rms_deg": 8.695449911309497,
+    "base_peak_deg": 24.66673033974849,
+    "base_vel_rms_deg_s": 11.13120107242921,
+    "plat_rms_deg": 2.978802689018694,
+    "plat_peak_deg": 10.910626510598025,
+    "norm_gain_rms": 0.3425702774901154,
+    "norm_gain_peak": 0.442321554592763,
+    "vel_norm_lag_s": 0.26760838023103084,
+    "block_gain_mean": 0.36497137151899506,
+    "block_gain_std": 0.1311304660554208,
+    "per_axis_base_rms": [
+      4.485323807493478,
+      3.963980894288348,
+      6.307105118177555
+    ],
+    "per_axis_plat_rms": [
+      1.0967330313876062,
+      1.1020674235038332,
+      2.5408442518226053
+    ],
+    "per_axis_gain": [
+      0.24451590976672224,
+      0.2780203671243191,
+      0.4028542737459218
+    ],
+    "rec_time_05deg_s": 1.3092399040000018,
+    "rec_time_10deg_s": 0.6891360790000007,
+    "rec_rms_10_30s": 0.4312007851870169,
+    "rec_rms_25_30s": 0.35578315351108036,
+    "m_valid_frames": null,
+    "m_total_stabilize": null,
+    "m_fallback_frames": null,
+    "m_vs_native_rms_deg": null,
+    "target_xyz_range_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "B": {
+    "dataset": "paper_exp_B_m_fusion_20261210",
+    "trajectory": "dual_imu_m_fusion_attitude_force",
+    "outcome": "motion_complete",
+    "mode3_confirmed": true,
+    "mode0_exit_confirmed": true,
+    "total_frames": 2670,
+    "dist_duration_s": 21.178055821,
+    "rec_window_s": 30.0,
+    "seq_gaps": 0,
+    "wake_p95_ms": 0.3316578999999998,
+    "cycle_p95_ms": 10.05476715,
+    "fault_nonzero": 0,
+    "max_current_ma": 703,
+    "min_stroke_margin_mm": 11.725000000000001,
+    "peak_force_n": 18.632634999999997,
+    "inc_force_rms_n": 3.614415289841123,
+    "force_limited_frames": 0,
+    "base_rms_deg": 8.919494287784875,
+    "base_peak_deg": 22.923379398844425,
+    "base_vel_rms_deg_s": 13.84198531573398,
+    "plat_rms_deg": 3.584185941078777,
+    "plat_peak_deg": 12.960023104156615,
+    "norm_gain_rms": 0.4018373492303561,
+    "norm_gain_peak": 0.5653626753134808,
+    "vel_norm_lag_s": 0.25893582888031863,
+    "block_gain_mean": 0.4290326439075945,
+    "block_gain_std": 0.16556270962338374,
+    "per_axis_base_rms": [
+      4.406075304380387,
+      4.651886434974134,
+      6.2051455549455
+    ],
+    "per_axis_plat_rms": [
+      1.5048174570322772,
+      1.4195476029589937,
+      2.9269092715988045
+    ],
+    "per_axis_gain": [
+      0.34153239631111915,
+      0.3051552575072454,
+      0.4716906711827345
+    ],
+    "rec_time_05deg_s": 1.213620099,
+    "rec_time_10deg_s": 0.01409841499999942,
+    "rec_rms_10_30s": 0.16980960993720587,
+    "rec_rms_25_30s": 0.19668961262823748,
+    "m_valid_frames": 2618,
+    "m_total_stabilize": 2618,
+    "m_fallback_frames": 0,
+    "m_vs_native_rms_deg": 0.5137293791427212,
+    "target_xyz_range_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "C": {
+    "dataset": "paper_exp_C_m_6dof_force_20261208",
+    "trajectory": "dual_imu_m_6dof_task_space_force",
+    "outcome": "motion_complete",
+    "mode3_confirmed": true,
+    "mode0_exit_confirmed": true,
+    "total_frames": 2851,
+    "dist_duration_s": 24.849355808,
+    "rec_window_s": 30.0,
+    "seq_gaps": 0,
+    "wake_p95_ms": 0.288763,
+    "cycle_p95_ms": 9.599540000000001,
+    "fault_nonzero": 0,
+    "max_current_ma": 491,
+    "min_stroke_margin_mm": 10.200000000000001,
+    "peak_force_n": 22.113995749999997,
+    "inc_force_rms_n": 3.272458053219625,
+    "force_limited_frames": 0,
+    "base_rms_deg": 8.772488991330118,
+    "base_peak_deg": 20.242812334422513,
+    "base_vel_rms_deg_s": 10.907862511111068,
+    "plat_rms_deg": 2.2451817912800855,
+    "plat_peak_deg": 8.039601375916607,
+    "norm_gain_rms": 0.2559344096640083,
+    "norm_gain_peak": 0.3971583218328522,
+    "vel_norm_lag_s": 0.205831508143147,
+    "block_gain_mean": 0.25249649140622527,
+    "block_gain_std": 0.08173970394959833,
+    "per_axis_base_rms": [
+      4.883440853044203,
+      4.789240744498458,
+      5.492880995348695
+    ],
+    "per_axis_plat_rms": [
+      0.8574882994194705,
+      0.9024868998129165,
+      1.8684411919887731
+    ],
+    "per_axis_gain": [
+      0.1755910074931973,
+      0.18844049567765617,
+      0.34015686732899303
+    ],
+    "rec_time_05deg_s": 0.3943561560000006,
+    "rec_time_10deg_s": 0.07433255200000133,
+    "rec_rms_10_30s": 0.26886325280338064,
+    "rec_rms_25_30s": 0.21545121302343934,
+    "m_valid_frames": 2799,
+    "m_total_stabilize": 2799,
+    "m_fallback_frames": 0,
+    "m_vs_native_rms_deg": 0.5964041102730961,
+    "target_xyz_range_mm": [
+      15.622046855415084,
+      15.69177243595329,
+      1.2732523198489276
+    ]
+  },
+  "common_h1_3way": [
+    {
+      "axis": "Roll",
+      "count": 1,
+      "points": [
+        {
+          "freq_hz": 0.5859375,
+          "A_h1": 0.580298437471454,
+          "A_coh": 0.9075310309944578,
+          "B_h1": 0.869631675437489,
+          "B_coh": 0.9492721510664465,
+          "C_h1": 0.47017103138770844,
+          "C_coh": 0.8810893795051241
+        }
+      ]
+    },
+    {
+      "axis": "Pitch",
+      "count": 3,
+      "points": [
+        {
+          "freq_hz": 0.1953125,
+          "A_h1": 0.19081374565563236,
+          "A_coh": 0.6348324676743183,
+          "B_h1": 0.22459824186416047,
+          "B_coh": 0.7678208555696063,
+          "C_h1": 0.15225882952001887,
+          "C_coh": 0.79030466557494
+        },
+        {
+          "freq_hz": 0.390625,
+          "A_h1": 0.3811909413802164,
+          "A_coh": 0.7815457122685582,
+          "B_h1": 0.32340113176197527,
+          "B_coh": 0.763815809784371,
+          "C_h1": 0.28401189146838,
+          "C_coh": 0.7682022434106162
+        },
+        {
+          "freq_hz": 0.5859375,
+          "A_h1": 0.723458833107481,
+          "A_coh": 0.9264300451148036,
+          "B_h1": 0.7948212573688948,
+          "B_coh": 0.937789363205098,
+          "C_h1": 0.4883391196875773,
+          "C_coh": 0.7462346394549083
+        }
+      ]
+    },
+    {
+      "axis": "Yaw",
+      "count": 2,
+      "points": [
+        {
+          "freq_hz": 0.1953125,
+          "A_h1": 0.3045033641641253,
+          "A_coh": 0.8563579746194946,
+          "B_h1": 0.37706232111874943,
+          "B_coh": 0.8861604211303175,
+          "C_h1": 0.19760421086832342,
+          "C_coh": 0.7757754505265269
+        },
+        {
+          "freq_hz": 0.5859375,
+          "A_h1": 0.8870717751265924,
+          "A_coh": 0.9218275684048496,
+          "B_h1": 0.8870203279826168,
+          "B_coh": 0.9284824975621785,
+          "C_h1": 0.7574754444735089,
+          "C_coh": 0.8702587722577845
+        }
+      ]
+    }
+  ]
+}

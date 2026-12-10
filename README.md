@@ -171,3 +171,19 @@ results/dual_imu_6pus_state_estimation/e0_20261126_140308_600495/
   - `docs/operations/home.md`
   - `docs/operations/manual_recovery.md`
   - `docs/operations/force_shutdown_history.md`
+
+---
+
+## 7. 真机 A/B/C 主动稳定消融实验与论文数据
+
+- 详细操作手册与命令行见：[docs/DUAL_IMU_6DOF_ABC_EXPERIMENT_GUIDE.md](docs/DUAL_IMU_6DOF_ABC_EXPERIMENT_GUIDE.md)
+- 三组论文实验定量对比分析见：[docs/PAPER_ABC_EXPERIMENTAL_ANALYSIS.md](docs/PAPER_ABC_EXPERIMENTAL_ANALYSIS.md)
+- 论文复现包（代码 + 三组原始数据 + 统一分析脚本）见：[docs/paper_dual_imu_6dof_abc/README.md](docs/paper_dual_imu_6dof_abc/README.md)
+
+### 7.1 A/B/C 对照组定义与数据位置
+- **实验 A（原始 Force）**：`mode3_dual_imu`（原生双 H30 四元数 + 3-DoF SO(3)/LADRC + 锁定 XYZ + 关节力内环）。数据：`docs/paper_dual_imu_6dof_abc/data/paper_exp_A_native_force_20261208/`
+- **实验 B（原始 Force + 仅增加 M 闭链运动学融合）**：`mode3_m_task_space --fusion-only`（M 估计器闭链融合 + 与 A 相同的 3-DoF SO(3)/LADRC + 锁定 XYZ + 精确解析 IK + 关节力内环）。数据：`docs/paper_dual_imu_6dof_abc/data/paper_exp_B_m_fusion_20261210/`
+- **实验 C（M 融合 + 6-DoF 位姿补偿与速度阻尼 Force）**：`mode3_m_task_space`（M 估计器 + 6-DoF 任务空间位姿补偿＋6 Hz 线/角速度阻尼 + `project_to_stroke` + 关节力内环）。数据：`docs/paper_dual_imu_6dof_abc/data/paper_exp_C_m_6dof_force_20261208/`
+
+### 7.2 统一终端交互命令
+可使用统一交互脚本 `bash bone_ws/scripts/run_ab_6dof_experiment.sh A|B|C <输出目录> --confirm-active 80` 执行（保持静止 2 s → 自然连续 ±10° 三轴人工扰动 → 按 `Enter` 停扰 → 静止记录 30 s 恢复窗 → 自动平滑退出至 Mode 0）。

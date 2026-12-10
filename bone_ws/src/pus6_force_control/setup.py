@@ -31,5 +31,6 @@ setup(
         "mode3_single_axis = pus6_force_control.single_axis_motion:main",
         "mode3_combined_pose = pus6_force_control.combined_pose_motion:main",
         "mode3_dual_imu = pus6_force_control.mode3_dual_imu:main",
+        "mode3_m_task_space = pus6_force_control.mode3_m_task_space:main",
     ]},
 )
